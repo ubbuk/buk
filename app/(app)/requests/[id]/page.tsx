@@ -4,11 +4,10 @@ import { useState } from "react";
 import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { CheckCircle2, PenLine, Receipt, ShieldAlert, Undo2, Warehouse, ShoppingCart } from "lucide-react";
+import { CheckCircle2, PenLine, Printer, Receipt, ShieldAlert, Undo2, Warehouse, ShoppingCart } from "lucide-react";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import { PrintButton } from "@/components/ui/PrintButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -253,7 +252,11 @@ export default function RequestDetailPage() {
           </p>
         </div>
         <div className="no-print flex flex-wrap items-start gap-2">
-        <PrintButton />
+        {/* one A4 page in a new tab; the print dialog opens by itself */}
+        <a href={`/requests/${request.id}/print?auto=1`} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-3 text-xs font-medium text-text hover:border-accent/50 max-md:min-h-11" data-testid="print-link">
+          <Printer className="size-3.5" />
+          Хэвлэх
+        </a>
         {session?.user?.role === "ADMIN" && (
           <DeleteRequestDialog requestId={request.id} requestNumber={request.requestNumber} financeRecorded={!!request.accountingRecord || request.status === "ACCOUNTING_COMPLETED"} onDeleted={() => void loadRequests()} />
         )}
