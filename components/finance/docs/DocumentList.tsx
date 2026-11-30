@@ -27,7 +27,7 @@ export function DocCard({ doc, tone }: { doc: DocCardData; tone?: DocTone }) {
   const where = doc.warehouseTo ? `${doc.warehouse} → ${doc.warehouseTo}` : doc.warehouse;
   const meta = [doc.party, where].filter(Boolean).join(" · ");
   return (
-    <button type="button" data-testid="doc-card" onClick={() => openDoc(doc.type, doc.ref)} className="focus-ring ng-panel flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors hover:border-[rgba(255,213,107,0.5)] sm:p-3.5">
+    <button type="button" data-testid="doc-card" onClick={() => openDoc(doc.type, doc.ref)} className="focus-ring ng-panel flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors hover:border-[rgb(var(--ng-gold-rgb)/0.5)] sm:p-3.5">
       <ToneIcon tone={t} />
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-baseline gap-x-2">

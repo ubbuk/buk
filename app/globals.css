@@ -9,11 +9,11 @@
   :root {
     color-scheme: light;
 
-    --color-bg: 226 231 237;
-    --color-bg-sidebar: 238 241 245;
-    --color-bg-surface: 240 243 247;
-    --color-bg-elevated: 228 233 240;
-    --color-border: 200 208 219;
+    --color-bg: 244 246 249;
+    --color-bg-sidebar: 255 255 255;
+    --color-bg-surface: 255 255 255;
+    --color-bg-elevated: 241 245 249;
+    --color-border: 214 221 230;
     --color-accent: 180 83 9;
     --color-accent-hover: 217 119 6;
     --color-tech: 14 116 144;
@@ -23,6 +23,7 @@
     --color-danger: 220 38 38;
     --color-text: 16 24 35;
     --color-text-muted: 91 107 123;
+    --color-overlay: 51 65 85;
   }
 
   /* Dark theme (.dark on <html>, the app's original/default look) -- same
@@ -44,6 +45,7 @@
     --color-danger: 239 68 68;
     --color-text: 243 246 250;
     --color-text-muted: 148 163 184;
+    --color-overlay: 255 255 255;
   }
 
   html {
@@ -225,6 +227,16 @@
   --ng-line: rgba(80, 140, 240, 0.4);
   --ng-gold: #f5b523;
   --ng-gold-soft: #ffd56b;
+  --ng-sold: #60a5fa;
+  --ng-gold-rgb: 255 213 107;
+  --ng-gold2-rgb: 245 181 35;
+  --ng-line-rgb: 80 140 240;
+  --ng-hover: 255 255 255;
+  --ng-on-gold: #1b1403;
+  --ng-sticky: 10 26 60;
+  --ng-tip: 8 23 51;
+  --ng-drawer-a: 7 22 52;
+  --ng-drawer-b: 4 11 26;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -270,7 +282,61 @@
 .ng input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(1) saturate(4) hue-rotate(5deg); cursor: pointer; }
 .ng-gold-text { background: linear-gradient(180deg, #ffd56b, #f5b523); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ng-glow-gold { box-shadow: 0 0 0 1px rgba(255, 213, 107, 0.55) inset, 0 0 22px -2px rgba(245, 181, 35, 0.55), 0 0 60px -20px rgba(245, 181, 35, 0.5); }
+.ng-kpi--featured { background: linear-gradient(150deg, #2a2208 0%, #0d1a36 55%, #061229 100%); }
+.ng-kpi--plain { background: linear-gradient(160deg, #0b1d3f 0%, #061229 100%); }
 .ng-scroll { overflow-x: auto; }
 @media (max-width: 767px) {
   .ng { border-radius: 16px; }
 }
+
+/* ------------------------------------------------------------------------------------------------
+   «Navy Gold» light хувилбар (html дээр .dark байхгүй үед): цагаан хавтан, зөөлөн хүрээ, бараан текст, алтан өргөлт.
+   Dark хувилбар дээрх дүрмүүд өөрчлөгдөөгүй.
+   ------------------------------------------------------------------------------------------------ */
+html:not(.dark) .ng {
+  color-scheme: light;
+  --color-bg: 244 247 251;
+  --color-bg-sidebar: 238 241 245;
+  --color-bg-surface: 255 255 255;
+  --color-bg-elevated: 241 245 249;
+  --color-border: 203 213 225;
+  --color-accent: 180 83 9;
+  --color-accent-hover: 217 119 6;
+  --color-success: 21 128 61;
+  --color-warning: 194 65 12;
+  --color-danger: 220 38 38;
+  --color-text: 15 23 42;
+  --color-text-muted: 71 85 105;
+  --ng-line: rgba(14, 116, 144, 0.28);
+  --ng-gold: #b45309;
+  --ng-gold-soft: #b45309;
+  --ng-sold: #1d4ed8;
+  --ng-gold-rgb: 180 83 9;
+  --ng-gold2-rgb: 217 119 6;
+  --ng-line-rgb: 14 116 144;
+  --ng-hover: 15 23 42;
+  --ng-on-gold: #ffffff;
+  --ng-sticky: 255 255 255;
+  --ng-tip: 255 255 255;
+  --ng-drawer-a: 255 255 255;
+  --ng-drawer-b: 244 247 251;
+  border-color: rgba(14, 116, 144, 0.22);
+  background:
+    radial-gradient(ellipse 70% 38% at 50% -6%, rgba(14, 116, 144, 0.07), transparent 70%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+html:not(.dark) .ng::before {
+  background-image: radial-gradient(rgba(14, 116, 144, 0.1) 1px, transparent 1.2px);
+}
+html:not(.dark) .ng .bg-bg-surface.rounded-xl,
+html:not(.dark) .ng-panel {
+  background: linear-gradient(160deg, #ffffff 0%, #f6f9fc 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 22px -14px rgba(15, 23, 42, 0.18);
+}
+html:not(.dark) .ng .bg-bg-surface.rounded-xl:hover { border-color: rgba(180, 83, 9, 0.45); }
+html:not(.dark) .ng-kpi--featured { background: linear-gradient(150deg, #fff4dc 0%, #ffffff 60%, #f6f9fc 100%); }
+html:not(.dark) .ng-kpi--plain { background: linear-gradient(160deg, #ffffff 0%, #f6f9fc 100%); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 22px -14px rgba(15, 23, 42, 0.18); }
+html:not(.dark) .ng .border-border { border-color: rgba(14, 116, 144, 0.2); }
+html:not(.dark) .ng input[type="month"]::-webkit-calendar-picker-indicator { filter: none; }
+html:not(.dark) .ng-gold-text { background: linear-gradient(180deg, #d97706, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html:not(.dark) .ng-glow-gold { box-shadow: 0 0 0 1px rgba(180, 83, 9, 0.5) inset, 0 0 14px -4px rgba(217, 119, 6, 0.35); }

@@ -66,8 +66,8 @@ function Tabs() {
             className={cn(
               "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2 text-sm transition-colors max-md:min-h-11",
               active
-                ? "border-[rgba(255,213,107,0.6)] bg-[linear-gradient(180deg,rgba(245,181,35,0.2),rgba(245,181,35,0.06))] font-medium text-[#ffd56b] shadow-[0_0_20px_-4px_rgba(245,181,35,0.6)]"
-                : "border-transparent text-text-muted hover:bg-white/5 hover:text-text"
+                ? "border-[rgb(var(--ng-gold-rgb)/0.6)] bg-[linear-gradient(180deg,rgb(var(--ng-gold2-rgb)/0.2),rgb(var(--ng-gold2-rgb)/0.06))] font-medium text-[color:var(--ng-gold-soft)] shadow-[0_0_20px_-4px_rgb(var(--ng-gold2-rgb)/0.6)]"
+                : "border-transparent text-text-muted hover:bg-overlay/5 hover:text-text"
             )}
           >
             <t.icon className="size-4" />

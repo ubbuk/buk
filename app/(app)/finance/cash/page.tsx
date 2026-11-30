@@ -108,7 +108,7 @@ export default function CashPage() {
     if (c.id !== "bankfee" || !fees) return null;
     const row = (label: string, s: { count: number; total: number }, onClick: () => void) =>
       s.count > 0 && (
-        <button type="button" onClick={onClick} className="focus-ring flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2 text-left text-xs text-text-muted hover:bg-white/5 hover:text-text">
+        <button type="button" onClick={onClick} className="focus-ring flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2 text-left text-xs text-text-muted hover:bg-overlay/5 hover:text-text">
           <span className="truncate">
             {label} <span className="text-[11px]">({s.count})</span>
           </span>
@@ -122,7 +122,7 @@ export default function CashPage() {
         {row("Аль гүйлгээнд хамаарах нь тодорхойгүй", fees.unlinked, () => pickFee("unlinked", "Холбогдоогүй шимтгэл"))}
         {fees.byMain.length > 0 && <p className="px-2 pt-2 text-[11px] font-medium text-text-muted">Аль төлбөрт хамаарах</p>}
         {fees.byMain.map((b) => (
-          <button key={b.id} type="button" onClick={() => pickMain(b)} className="focus-ring flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2 text-left text-xs text-text-muted hover:bg-white/5 hover:text-text" title="Төлбөр ба шимтгэлийг харах">
+          <button key={b.id} type="button" onClick={() => pickMain(b)} className="focus-ring flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2 text-left text-xs text-text-muted hover:bg-overlay/5 hover:text-text" title="Төлбөр ба шимтгэлийг харах">
             <span className="min-w-0 truncate">
               {b.counterpart} <span className="text-[11px]">· {b.date.slice(5)} · {formatMoneyShort(b.amount)}</span>
             </span>
@@ -139,7 +139,7 @@ export default function CashPage() {
       <button
         type="button"
         onClick={() => pickFee("foreign", "Гадаад гүйлгээний шимтгэл")}
-        className="focus-ring mt-2 flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-border px-3 text-left hover:bg-white/5"
+        className="focus-ring mt-2 flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-border px-3 text-left hover:bg-overlay/5"
         title="Сарын гадаад гүйлгээний шимтгэлүүдийг харах"
       >
         <span className="text-sm text-text">
@@ -222,12 +222,12 @@ export default function CashPage() {
       </div>
 
       {data && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-white/[0.02] px-4 py-2.5 text-sm">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-overlay/[0.02] px-4 py-2.5 text-sm">
           <ArrowLeftRight aria-hidden className="size-4 text-text-muted" />
           <span className="text-text-muted">Дотоод шилжүүлэг (өөрийн данс хооронд, нийлбэрт орохгүй):</span>
           <Amount value={data.internal.total} className="font-medium text-text" />
           {data.internal.count > 0 && (
-            <button type="button" onClick={() => setShowTransfers((s) => !s)} className="focus-ring min-h-8 rounded-lg px-2 text-xs text-[#ffd56b] hover:underline">
+            <button type="button" onClick={() => setShowTransfers((s) => !s)} className="focus-ring min-h-8 rounded-lg px-2 text-xs text-[color:var(--ng-gold-soft)] hover:underline">
               {showTransfers ? "Нуух" : `${data.internal.count} шилжүүлэг харах`}
             </button>
           )}

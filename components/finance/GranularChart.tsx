@@ -59,7 +59,7 @@ export function GranularChart({
             type="button"
             aria-pressed={g === k}
             onClick={() => setG(k)}
-            className={cn("focus-ring h-7 rounded-lg px-3 text-xs transition-colors", g === k ? "bg-[rgba(245,181,35,0.16)] text-[#ffd56b] shadow-[0_0_0_1px_rgba(255,213,107,0.5)_inset]" : "text-text-muted hover:text-text")}
+            className={cn("focus-ring h-7 rounded-lg px-3 text-xs transition-colors", g === k ? "bg-[rgb(var(--ng-gold2-rgb)/0.16)] text-[color:var(--ng-gold-soft)] shadow-[0_0_0_1px_rgb(var(--ng-gold-rgb)/0.5)_inset]" : "text-text-muted hover:text-text")}
           >
             {name}
           </button>

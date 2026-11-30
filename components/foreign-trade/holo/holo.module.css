@@ -986,3 +986,84 @@
     animation: none;
   }
 }
+
+/* ---------- Light theme (no .dark on <html>): same HUD geometry on white / pale-grey surfaces. The photographs are unchanged. ---------- */
+:global(html:not(.dark)) .root {
+  --color-bg: 244 246 249;
+  --color-bg-surface: 255 255 255;
+  --color-bg-elevated: 241 245 249;
+  --color-border: 203 213 225;
+  --color-accent: 180 83 9;
+  --color-accent-hover: 217 119 6;
+  --color-tech: 14 116 144;
+  --color-tech-hover: 8 145 178;
+  --color-success: 21 128 61;
+  --color-warning: 194 65 12;
+  --color-danger: 220 38 38;
+  --color-text: 15 23 42;
+  --color-text-muted: 71 85 105;
+  color-scheme: light;
+  --cyan: 14 116 144;
+  --amber: 180 83 9;
+  --green: 21 128 61;
+  background:
+    radial-gradient(1100px 480px at 85% -8%, rgb(14 116 144 / 0.07), transparent 62%),
+    linear-gradient(180deg, #f8fafc, #eef2f7);
+}
+:global(html:not(.dark)) .hero { background: #eef2f7; }
+:global(html:not(.dark)) .heroImg::before {
+  background:
+    linear-gradient(90deg, #eef2f7 0%, rgb(238 242 247 / 0.45) 9%, transparent 22%),
+    linear-gradient(180deg, rgb(238 242 247 / 0.2), transparent 26%, rgb(238 242 247 / 0.5));
+}
+@media (max-width: 767px) {
+  :global(html:not(.dark)) .heroImg::before {
+    background: linear-gradient(180deg, rgb(238 242 247 / 0.92), rgb(238 242 247 / 0.7) 60%, rgb(238 242 247 / 0.55));
+  }
+}
+:global(html:not(.dark)) .heroEdge { box-shadow: none; }
+:global(html:not(.dark)) .orderNo,
+:global(html:not(.dark)) .panelTitle,
+:global(html:not(.dark)) .label,
+:global(html:not(.dark)) .infoValue,
+:global(html:not(.dark)) .emptyTitle,
+:global(html:not(.dark)) .dl dd { color: rgb(var(--color-text)); }
+:global(html:not(.dark)) .orderBar { box-shadow: none; }
+:global(html:not(.dark)) .chip { background: #fff7e6; color: #92400e; box-shadow: none; }
+:global(html:not(.dark)) .chipGreen { background: #ecfdf3; color: #166534; box-shadow: none; }
+:global(html:not(.dark)) .chipRed { background: #fef2f2; color: #b91c1c; box-shadow: none; }
+:global(html:not(.dark)) .heroActions button { color: rgb(var(--color-text)); background: linear-gradient(180deg, #ffffff, #fff7e6); box-shadow: none; }
+:global(html:not(.dark)) .heroActions button:hover:not(:disabled) { background: linear-gradient(180deg, #fff7e6, #ffedc2); }
+:global(html:not(.dark)) .heroActions button svg:first-child { color: #b45309; }
+:global(html:not(.dark)) .panel { --edge: linear-gradient(135deg, rgb(14 116 144 / 0.55), rgb(14 116 144 / 0.2) 28%, rgb(14 116 144 / 0.12) 62%, rgb(14 116 144 / 0.45)); }
+:global(html:not(.dark)) .panelAmber { --edge: linear-gradient(225deg, rgb(217 119 6 / 0.7) 0%, rgb(217 119 6 / 0.45) 9%, rgb(14 116 144 / 0.3) 24%, rgb(14 116 144 / 0.15) 60%, rgb(14 116 144 / 0.4) 100%); }
+:global(html:not(.dark)) .panelInner { background: linear-gradient(180deg, #ffffff, #f6f9fc); }
+:global(html:not(.dark)) .panelHead { background: linear-gradient(90deg, rgb(14 116 144 / 0.07), transparent 55%); }
+:global(html:not(.dark)) .iconTile { color: #b45309; background: radial-gradient(circle at 50% 40%, rgb(245 158 11 / 0.18), #ffffff 72%); }
+:global(html:not(.dark)) .iconTileCyan { color: #0e7490; background: radial-gradient(circle at 50% 40%, rgb(14 116 144 / 0.16), #ffffff 72%); }
+:global(html:not(.dark)) .iconTileCyan svg { color: #0e7490; }
+:global(html:not(.dark)) .panelActions button { color: rgb(var(--color-text)); background: #ffffff; box-shadow: none; }
+:global(html:not(.dark)) .iconCircle { background: radial-gradient(circle at 50% 35%, rgb(var(--c) / 0.2), #ffffff 70%); box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px rgb(var(--c) / 0.5), 0 2px 10px rgb(var(--c) / 0.35); }
+:global(html:not(.dark)) .stageDone .iconCircle { background: radial-gradient(circle at 50% 35%, rgb(var(--c) / 0.3), #ffffff 70%); color: rgb(var(--c)); }
+:global(html:not(.dark)) .card { filter: drop-shadow(0 2px 6px rgb(var(--c) / 0.25)); }
+:global(html:not(.dark)) .cardIn { background: linear-gradient(180deg, rgb(var(--c) / 0.1), transparent 48%), linear-gradient(180deg, #ffffff, #f6f9fc); }
+:global(html:not(.dark)) .stageActive .cardIn { background: linear-gradient(180deg, rgb(var(--c) / 0.16), rgb(255 247 230) 55%), linear-gradient(180deg, #fffaf0, #fff7e6); }
+:global(html:not(.dark)) .pill { color: #92400e; }
+:global(html:not(.dark)) .iconTile svg,
+:global(html:not(.dark)) .cubeIcon,
+:global(html:not(.dark)) .emptyIcon,
+:global(html:not(.dark)) .ddAmber { color: #b45309; }
+:global(html:not(.dark)) .tableBox { background: #ffffff; box-shadow: none; }
+:global(html:not(.dark)) .qty { color: #92400e; background: linear-gradient(180deg, rgb(245 158 11 / 0.2), rgb(245 158 11 / 0.06)); box-shadow: none; }
+:global(html:not(.dark)) .statePill { color: #92400e; box-shadow: none; }
+:global(html:not(.dark)) .statePillGreen { color: #166534; box-shadow: none; }
+:global(html:not(.dark)) .statePillRed { color: #b91c1c; box-shadow: none; }
+:global(html:not(.dark)) .quickBtn { color: rgb(var(--color-text)); background: #ffffff; box-shadow: none; }
+:global(html:not(.dark)) .tab { background: #ffffff; box-shadow: none; }
+:global(html:not(.dark)) .tab:hover { color: rgb(var(--color-text)); background: #eef6f9; }
+:global(html:not(.dark)) .tabOn,
+:global(html:not(.dark)) .tabOn:hover { color: #ffffff; border-color: #b45309; background: linear-gradient(180deg, #d97706, #b45309); box-shadow: none; }
+:global(html:not(.dark)) .root textarea,
+:global(html:not(.dark)) .root input:not([type="file"]):not([type="checkbox"]),
+:global(html:not(.dark)) .root select { background-color: #ffffff; }
+:global(html:not(.dark)) .panelActions button:global(.bg-accent) { color: #ffffff; border-color: #b45309; background: linear-gradient(180deg, #d97706, #b45309); box-shadow: none; }

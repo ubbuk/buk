@@ -1,6 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { Environment, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
 import { useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
@@ -490,6 +491,7 @@ export interface TimeMachineSceneProps {
 
 export default function TimeMachineScene({ engine, frameloop, reduced, apiRef, onReadout, busy = false }: TimeMachineSceneProps) {
   const phases = useRef({ a: 0, b: 0, c: 0, base: 0 });
+  const bg = useTheme().theme === "light" ? "#eef2f7" : "#0e1013";
   return (
     <Canvas
       className="tm-canvas"
@@ -499,8 +501,8 @@ export default function TimeMachineScene({ engine, frameloop, reduced, apiRef, o
       gl={{ antialias: true, powerPreference: "high-performance" }}
       aria-hidden
     >
-      <color attach="background" args={["#0e1013"]} />
-      <fog attach="fog" args={["#14171b", 30, 78]} />
+      <color attach="background" args={[bg]} />
+      <fog attach="fog" args={[bg, 30, 78]} />
       {/* key (warm, upper left), fill (cool, right), rim (behind), floor bounce */}
       <ambientLight intensity={0.7} />
       <hemisphereLight args={["#d5dde8", "#23262c", 0.65]} />

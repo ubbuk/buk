@@ -111,7 +111,7 @@ export default function ReceivablesPage() {
                           type="button"
                           onClick={() => setBucket(bucket === b.key ? null : (b.key as AgingKey))}
                           aria-pressed={bucket === b.key}
-                          className={`focus-ring w-full rounded-xl border p-3 text-left transition-colors hover:bg-white/[0.04] ${bucket === b.key ? "border-[rgba(255,213,107,0.6)] bg-white/[0.05]" : "border-transparent"}`}
+                          className={`focus-ring w-full rounded-xl border p-3 text-left transition-colors hover:bg-overlay/[0.04] ${bucket === b.key ? "border-[rgb(var(--ng-gold-rgb)/0.6)] bg-overlay/[0.05]" : "border-transparent"}`}
                         >
                           <span className="flex items-baseline justify-between gap-3">
                             <span className="flex items-center gap-2 text-sm text-text">
@@ -120,7 +120,7 @@ export default function ReceivablesPage() {
                             </span>
                             <Amount value={b.amount} className="text-sm font-semibold text-text" />
                           </span>
-                          <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/5">
+                          <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-overlay/5">
                             <span className="block h-full rounded-full" style={{ width: `${Math.max(2, (b.amount / maxBucket) * 100)}%`, background: AGING_COLOR[b.key as AgingKey] }} />
                           </span>
                           <span className="mt-1 block text-[11px] text-text-muted">{b.customers} харилцагч</span>
@@ -170,7 +170,7 @@ export default function ReceivablesPage() {
           {snap && docs && docs.key && (
             <div id="receivable-documents" className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-sm">
-                <FileText className="size-4 text-[#ffd56b]" aria-hidden />
+                <FileText className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
                 <span className="font-medium text-text">{docs.name}</span>
                 <span className="text-text-muted">· {formatMoneyFull(docs.balance)}</span>
                 <button type="button" onClick={() => setDocs(null)} className="focus-ring min-h-9 rounded-lg px-2 text-xs text-text-muted hover:text-text">

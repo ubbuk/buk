@@ -22,7 +22,7 @@ function ItemRow({ item, defaultOpen }: { item: StockItemLine; defaultOpen: bool
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="focus-ring flex min-h-11 w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg px-2 py-1 text-left hover:bg-white/[0.04] sm:flex-nowrap"
+        className="focus-ring flex min-h-11 w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg px-2 py-1 text-left hover:bg-overlay/[0.04] sm:flex-nowrap"
       >
         <Chevron open={open} />
         <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-1.5rem)]">
@@ -53,7 +53,7 @@ function ItemRow({ item, defaultOpen }: { item: StockItemLine; defaultOpen: bool
 function More({ shown, total, onMore }: { shown: number; total: number; onMore: () => void }) {
   if (shown >= total) return null;
   return (
-    <button type="button" onClick={onMore} className="focus-ring mt-1 min-h-10 w-full rounded-lg px-3 text-left text-xs text-[#ffd56b] hover:underline">
+    <button type="button" onClick={onMore} className="focus-ring mt-1 min-h-10 w-full rounded-lg px-3 text-left text-xs text-[color:var(--ng-gold-soft)] hover:underline">
       Цааш харуулах ({total - shown} бараа)
     </button>
   );
@@ -136,7 +136,7 @@ export function StockWarehouses({ warehouses, expandAll }: { warehouses: StockWa
             {isOpen && (
               <ul className="px-1 pb-2 sm:px-2">
                 {w.list.slice(0, limit).map((i) => (
-                  <li key={`${i.key}-${i.group}`} className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg px-2 py-1 hover:bg-white/[0.04] sm:flex-nowrap">
+                  <li key={`${i.key}-${i.group}`} className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg px-2 py-1 hover:bg-overlay/[0.04] sm:flex-nowrap">
                     <span className="min-w-0 flex-1 max-sm:basis-full">
                       <span className="block truncate text-sm text-text max-sm:whitespace-normal">{i.name}</span>
                       <span className="block truncate text-[11px] text-text-muted">{i.group}</span>
@@ -167,7 +167,7 @@ export function TopItems({ items }: { items: StockItemLine[] }) {
           <span className="ng-num w-5 shrink-0 text-xs text-text-muted">{n + 1}</span>
           <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-2rem)]">
             <span className="block truncate text-sm text-text max-sm:whitespace-normal">{i.name}</span>
-            <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/5">
+            <span className="mt-1 block h-1 overflow-hidden rounded-full bg-overlay/5">
               <span className="block h-full rounded-full bg-[rgb(var(--color-accent))]" style={{ width: `${Math.max(2, (i.amount / max) * 100)}%` }} />
             </span>
           </span>

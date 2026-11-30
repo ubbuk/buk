@@ -112,14 +112,14 @@ export function DailyBarChart({
           <defs>
             {series.map((s, si) => (
               <linearGradient key={s.key} id={`${gid}-g${si}`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor={isGold(s.color) ? "#ffd56b" : s.color} />
+                <stop offset="0" stopColor={isGold(s.color) ? "var(--ng-gold-soft)" : s.color} />
                 <stop offset="1" stopColor={isGold(s.color) ? "#f5b523" : s.color} stopOpacity={isGold(s.color) ? 0.78 : 0.55} />
               </linearGradient>
             ))}
           </defs>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={padLeft} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="rgba(100,150,240,0.18)" strokeWidth={1} strokeDasharray={t === 0 ? undefined : "3 5"} />
+              <line x1={padLeft} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="rgb(var(--ng-line-rgb)/0.18)" strokeWidth={1} strokeDasharray={t === 0 ? undefined : "3 5"} />
               <text x={padLeft - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="rgb(var(--color-text-muted))">
                 {axis(t)}
               </text>
@@ -130,8 +130,8 @@ export function DailyBarChart({
             let cum = 0;
             return (
               <g key={d.date} onMouseEnter={() => setHover(i)}>
-                {highlightDate === d.date && <rect x={padLeft + i * slot} y={PAD.top} width={slot} height={plotH} rx={4} fill="rgba(245,181,35,0.12)" stroke="rgba(255,213,107,0.55)" strokeWidth={1} />}
-                {hover === i && <rect x={padLeft + i * slot} y={PAD.top} width={slot} height={plotH} fill="rgba(80,140,240,0.1)" />}
+                {highlightDate === d.date && <rect x={padLeft + i * slot} y={PAD.top} width={slot} height={plotH} rx={4} fill="rgb(var(--ng-gold2-rgb)/0.12)" stroke="rgb(var(--ng-gold-rgb)/0.55)" strokeWidth={1} />}
+                {hover === i && <rect x={padLeft + i * slot} y={PAD.top} width={slot} height={plotH} fill="rgb(var(--ng-line-rgb)/0.1)" />}
                 {series.map((s, k) => {
                   const v = Number(d[s.key]) || 0;
                   const base = stacked ? cum : 0;
@@ -148,13 +148,13 @@ export function DailyBarChart({
                       height={hgt}
                       rx={Math.min(3, barW / 2)}
                       fill={stacked ? s.color : `url(#${gid}-g${k})`}
-                      style={hover === i && isGold(s.color) ? { filter: "drop-shadow(0 0 6px rgba(245,181,35,0.7))" } : undefined}
+                      style={hover === i && isGold(s.color) ? { filter: "drop-shadow(0 0 6px rgb(var(--ng-gold2-rgb)/0.7))" } : undefined}
                     />
                   );
                 })}
                 <rect x={padLeft + i * slot} y={PAD.top} width={slot} height={plotH} fill="transparent" />
                 {(data.length <= 16 || i % Math.ceil(data.length / 16) === 0) && (
-                  <text x={padLeft + i * slot + slot / 2} y={H - 7} textAnchor="middle" fontSize={11} fontWeight={highlightDate === d.date ? 700 : 400} fill={highlightDate === d.date ? "#ffd56b" : "rgb(var(--color-text-muted))"}>
+                  <text x={padLeft + i * slot + slot / 2} y={H - 7} textAnchor="middle" fontSize={11} fontWeight={highlightDate === d.date ? 700 : 400} fill={highlightDate === d.date ? "var(--ng-gold-soft)" : "rgb(var(--color-text-muted))"}>
                     {label(d.date)}
                   </text>
                 )}
@@ -164,7 +164,7 @@ export function DailyBarChart({
         </svg>
         {h && hover != null && (
           <div
-            className="pointer-events-none absolute top-2 z-10 rounded-xl border border-[rgba(255,213,107,0.35)] bg-[#081733]/95 px-3 py-2 text-xs shadow-[0_8px_30px_-8px_rgba(40,110,240,0.7)] backdrop-blur"
+            className="pointer-events-none absolute top-2 z-10 rounded-xl border border-[rgb(var(--ng-gold-rgb)/0.35)] bg-[rgb(var(--ng-tip)/0.95)] px-3 py-2 text-xs shadow-[0_8px_30px_-8px_rgb(var(--ng-line-rgb)/0.7)] backdrop-blur"
             style={{ left: Math.max(0, Math.min(padLeft + hover * slot + slot, W - 190)) }}
           >
             <p className="font-medium text-text">{tooltipTitle(h.date)}</p>

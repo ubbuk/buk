@@ -67,7 +67,7 @@ function ItemRow({ r }: { r: StockRow }) {
     <li
       data-testid="stock-item"
       {...(r.item_code ? { role: "button", tabIndex: 0, title: "Барааны түүх харах", onClick: open, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open()) } : {})}
-      className={cn("grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 border-t border-border/60 py-2 pl-14 pr-4 text-sm", r.item_code && "focus-ring cursor-pointer transition-colors hover:bg-white/[0.04]")}
+      className={cn("grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 border-t border-border/60 py-2 pl-14 pr-4 text-sm", r.item_code && "focus-ring cursor-pointer transition-colors hover:bg-overlay/[0.04]")}
     >
       <div className="min-w-0">
         <p className="text-text [overflow-wrap:anywhere]">{r.item || "—"}</p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { Environment, Html, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
 import { useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
@@ -468,7 +469,7 @@ export interface WorkflowSceneProps {
   apiRef: MutableRefObject<SceneApi | null>;
 }
 
-function Content({ stages, selected, onSelect, reduced, apiRef }: Omit<WorkflowSceneProps, "frameloop">) {
+function Content({ stages, selected, onSelect, reduced, apiRef, light }: Omit<WorkflowSceneProps, "frameloop"> & { light: boolean }) {
   const positions = useMemo(() => layout(stages.length), [stages.length]);
   const hover = useRef(-1);
   const blob = useBlobTexture();
@@ -479,7 +480,7 @@ function Content({ stages, selected, onSelect, reduced, apiRef }: Omit<WorkflowS
   return (
     <>
       <ambientLight intensity={0.6} />
-      <hemisphereLight args={["#cfd8e3", "#1a1d22", 0.5]} />
+      <hemisphereLight args={["#cfd8e3", light ? "#aab4c0" : "#1a1d22", light ? 0.8 : 0.5]} />
       <directionalLight
         position={[6, 12, 8]}
         intensity={2.6}
@@ -505,10 +506,10 @@ function Content({ stages, selected, onSelect, reduced, apiRef }: Omit<WorkflowS
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, FLOOR_Y, 0]} receiveShadow>
         <planeGeometry args={[60, 40]} />
-        <meshStandardMaterial color="#1d2127" metalness={0.45} roughness={0.68} />
+        <meshStandardMaterial color={light ? "#dde3ea" : "#1d2127"} metalness={light ? 0.1 : 0.45} roughness={0.68} />
       </mesh>
       {/* sparse, dim floor grid */}
-      <gridHelper args={[40, 16, "#262b32", "#1c2026"]} position={[0, FLOOR_Y + 0.002, 0]} />
+      <gridHelper args={[40, 16, light ? "#b8c2cf" : "#262b32", light ? "#cdd5df" : "#1c2026"]} position={[0, FLOOR_Y + 0.002, 0]} />
 
       <IdleSway reduced={reduced}>
         {stages.map((s, i) => (
@@ -523,6 +524,8 @@ function Content({ stages, selected, onSelect, reduced, apiRef }: Omit<WorkflowS
 }
 
 export default function WorkflowScene({ frameloop, onSelect, ...rest }: WorkflowSceneProps) {
+  const light = useTheme().theme === "light";
+  const bg = light ? "#eef2f7" : "#14171b";
   return (
     <Canvas
       className="mh-canvas"
@@ -534,9 +537,9 @@ export default function WorkflowScene({ frameloop, onSelect, ...rest }: Workflow
       onPointerMissed={() => onSelect(null)}
       aria-hidden
     >
-      <color attach="background" args={["#14171b"]} />
-      <fog attach="fog" args={["#14171b", 20, 42]} />
-      <Content onSelect={onSelect} {...rest} />
+      <color attach="background" args={[bg]} />
+      <fog attach="fog" args={[bg, 20, 42]} />
+      <Content onSelect={onSelect} light={light} {...rest} />
     </Canvas>
   );
 }

@@ -25,7 +25,7 @@ function Toggle({ short, full, className }: { short: string; full: string; class
           flip();
         }
       }}
-      className={cn("ng-num cursor-pointer whitespace-nowrap rounded px-0.5 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[rgba(255,213,107,0.6)]", className)}
+      className={cn("ng-num cursor-pointer whitespace-nowrap rounded px-0.5 hover:bg-overlay/5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[rgb(var(--ng-gold-rgb)/0.6)]", className)}
     >
       {open ? full : short}
     </span>

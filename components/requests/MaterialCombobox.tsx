@@ -142,7 +142,7 @@ export function MaterialCombobox({
             ref={listRef}
             id={listId}
             role="listbox"
-            className="hud-form hud-pop fixed z-50 overflow-y-auto overscroll-contain rounded-lg border border-tech/40 !bg-[rgb(9,26,38)] shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_18px_rgba(54,201,244,0.12)]"
+            className="hud-form hud-pop fixed z-50 overflow-y-auto overscroll-contain rounded-lg border border-tech/40 !bg-white shadow-[0_12px_32px_rgba(15,23,42,0.18)] dark:!bg-[rgb(9,26,38)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_18px_rgba(54,201,244,0.12)]"
             style={{
               left: rect.left,
               top: rect.top,

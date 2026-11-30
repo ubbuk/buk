@@ -80,7 +80,7 @@ export function AccountantSection() {
             <>
               <div>
                 <p className="flex items-center gap-2 text-xs text-text-muted">
-                  <Coins className="size-4 text-[#ffd56b]" aria-hidden /> Үйлдвэрлэлийн өртөг · {monthNo}
+                  <Coins className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden /> Үйлдвэрлэлийн өртөг · {monthNo}
                 </p>
                 {data.cost.closed && data.cost.total !== null ? (
                   <p className="mt-1 text-xl font-semibold text-text">
@@ -88,7 +88,7 @@ export function AccountantSection() {
                   </p>
                 ) : (
                   <p className="mt-1 flex items-start gap-2 text-sm text-text-muted">
-                    <CalendarClock className="mt-0.5 size-4 shrink-0 text-[#ffd56b]" aria-hidden />
+                    <CalendarClock className="mt-0.5 size-4 shrink-0 text-[color:var(--ng-gold-soft)]" aria-hidden />
                     {data.cost.message ?? "Өртөг тодорхойгүй"}
                   </p>
                 )}

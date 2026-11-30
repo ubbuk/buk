@@ -32,7 +32,7 @@ export function HudHeader({
           className="object-cover object-[62%_42%] brightness-110 contrast-110 saturate-110"
         />
         {/* cinematic grade: cool top light, dark floor, amber horizon accent */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(54,201,244,0.10)] via-transparent to-[rgba(6,16,24,0.55)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(54,201,244,0.10)] via-transparent to-transparent dark:to-[rgba(6,16,24,0.55)]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[rgba(255,170,0,0.7)] to-transparent" />
       </div>
       <div
@@ -45,7 +45,7 @@ export function HudHeader({
           <span aria-hidden className="h-14 w-4 -skew-x-[22deg] rounded-[2px] bg-gradient-to-b from-[#ffc13d] to-[#e08a00] shadow-[0_0_14px_rgba(255,170,0,0.5)]" />
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-muted">Хангамжийн систем</p>
-            <h1 className="text-2xl font-bold leading-tight text-text [text-shadow:0_2px_14px_rgba(0,0,0,0.7)] sm:text-[2rem]">{title}</h1>
+            <h1 className="text-2xl font-bold leading-tight text-text dark:[text-shadow:0_2px_14px_rgba(0,0,0,0.7)] sm:text-[2rem]">{title}</h1>
             <p className="mt-0.5 text-sm text-text-muted">{subtitle}</p>
           </div>
         </div>

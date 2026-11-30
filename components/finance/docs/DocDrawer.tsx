@@ -69,25 +69,25 @@ function DrawerShell({ view, onClose, onBack, onOpen }: { view: DrawerView; onCl
 
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div className={cn(mono.variable, "fixed inset-0 z-[60] flex justify-end")} style={{ ["--ng-line" as string]: "rgba(80,140,240,0.4)" }}>
-      <button type="button" aria-label="Хаах" onClick={onClose} className="absolute inset-0 cursor-default bg-black/60 backdrop-blur-sm max-sm:hidden" tabIndex={-1} />
+    <div className={cn(mono.variable, "fixed inset-0 z-[60] flex justify-end")} style={{ ["--ng-line" as string]: "rgb(var(--ng-line-rgb)/0.4)" }}>
+      <button type="button" aria-label="Хаах" onClick={onClose} className="absolute inset-0 cursor-default bg-slate-900/30 backdrop-blur-sm dark:bg-black/60 max-sm:hidden" tabIndex={-1} />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={view.kind === "doc" ? "Баримт" : "Барааны түүх"}
         data-testid="doc-drawer"
-        className="relative z-10 flex h-full w-full flex-col overflow-hidden border-l border-[rgba(80,140,240,0.4)] bg-[linear-gradient(180deg,#071634_0%,#040b1a_100%)] text-text shadow-[-20px_0_60px_-20px_rgba(40,110,240,0.5)] sm:max-w-[720px]"
+        className="relative z-10 flex h-full w-full flex-col overflow-hidden border-l border-[rgb(var(--ng-line-rgb)/0.4)] bg-[linear-gradient(180deg,rgb(var(--ng-drawer-a))_0%,rgb(var(--ng-drawer-b))_100%)] text-text shadow-[-20px_0_60px_-20px_rgb(var(--ng-line-rgb)/0.5)] sm:max-w-[720px]"
       >
-        <div className="flex shrink-0 items-center gap-2 border-b border-[rgba(80,140,240,0.3)] px-3 py-2.5 sm:px-5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-[rgb(var(--ng-line-rgb)/0.3)] px-3 py-2.5 sm:px-5">
           {onBack ? (
-            <button type="button" onClick={onBack} className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-text-muted hover:bg-white/5 hover:text-text">
+            <button type="button" onClick={onBack} className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-text-muted hover:bg-overlay/5 hover:text-text">
               <ArrowLeft className="size-4" aria-hidden />
               Буцах
             </button>
           ) : (
             <span className="px-2 text-xs uppercase tracking-wider text-text-muted">{view.kind === "doc" ? "Баримт" : "Барааны түүх"}</span>
           )}
-          <button type="button" onClick={onClose} aria-label="Хаах" className="focus-ring ml-auto inline-flex size-9 items-center justify-center rounded-lg text-text-muted hover:bg-white/5 hover:text-text">
+          <button type="button" onClick={onClose} aria-label="Хаах" className="focus-ring ml-auto inline-flex size-9 items-center justify-center rounded-lg text-text-muted hover:bg-overlay/5 hover:text-text">
             <X className="size-5" aria-hidden />
           </button>
         </div>
@@ -149,7 +149,7 @@ function DocView({ type, refKey, onOpen }: { type: string; refKey: string; onOpe
           {/* том дэлгэц: 1С-ийн хүснэгт */}
           <table className="hidden w-full text-sm sm:table">
             <thead>
-              <tr className="border-b border-[rgba(80,140,240,0.3)] text-[11px] uppercase tracking-wide text-text-muted">
+              <tr className="border-b border-[rgb(var(--ng-line-rgb)/0.3)] text-[11px] uppercase tracking-wide text-text-muted">
                 <th className="w-8 px-3 py-2 text-left font-medium">№</th>
                 <th className="px-2 py-2 text-left font-medium">Бараа</th>
                 <th className="px-2 py-2 text-right font-medium">Тоо</th>
@@ -161,7 +161,7 @@ function DocView({ type, refKey, onOpen }: { type: string; refKey: string; onOpe
             </thead>
             <tbody>
               {data.lines.map((l) => (
-                <tr key={l.n} className="border-b border-[rgba(80,140,240,0.14)] last:border-0">
+                <tr key={l.n} className="border-b border-[rgb(var(--ng-line-rgb)/0.14)] last:border-0">
                   <td className="ng-num px-3 py-2 text-text-muted">{l.n}</td>
                   <td className="px-2 py-2">
                     <ItemButton line={l} onOpen={onOpen} />
@@ -176,7 +176,7 @@ function DocView({ type, refKey, onOpen }: { type: string; refKey: string; onOpe
             </tbody>
           </table>
           {/* утас: мөр бүр нэг карт */}
-          <ul className="divide-y divide-[rgba(80,140,240,0.18)] sm:hidden">
+          <ul className="divide-y divide-[rgb(var(--ng-line-rgb)/0.18)] sm:hidden">
             {data.lines.map((l) => (
               <li key={l.n} className="space-y-1 px-3.5 py-3">
                 <div className="flex items-start gap-2">
@@ -193,7 +193,7 @@ function DocView({ type, refKey, onOpen }: { type: string; refKey: string; onOpe
               </li>
             ))}
           </ul>
-          {data.costFromLedger && <p className="border-t border-[rgba(80,140,240,0.3)] px-3.5 py-2 text-[11px] text-text-muted">Энэ баримт өртөг хадгалдаггүй тул үнэ, дүнг 1С-ийн нягтлан бодох бүртгэлээс (өртгөөр) авсан.</p>}
+          {data.costFromLedger && <p className="border-t border-[rgb(var(--ng-line-rgb)/0.3)] px-3.5 py-2 text-[11px] text-text-muted">Энэ баримт өртөг хадгалдаггүй тул үнэ, дүнг 1С-ийн нягтлан бодох бүртгэлээс (өртгөөр) авсан.</p>}
         </section>
       )}
 
@@ -201,9 +201,9 @@ function DocView({ type, refKey, onOpen }: { type: string; refKey: string; onOpe
         {data.lines.length > 0 && <Row label="Мөрийн тоо" value={String(data.lines.length)} />}
         {data.lines.length > 0 && data.totals.vatIncluded !== null && <Row label={data.totals.vatIncluded ? "Дүн (НӨАТ-тай)" : "Дүн (НӨАТ-гүй)"} value={money2(data.totals.amount)} />}
         {data.totals.vat > 0 && <Row label={data.totals.vatIncluded ? "Үүнээс НӨАТ" : "НӨАТ"} value={money2(data.totals.vat)} />}
-        <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[rgba(80,140,240,0.3)] pt-2.5">
+        <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[rgb(var(--ng-line-rgb)/0.3)] pt-2.5">
           <span className="text-text-muted">Нийт</span>
-          <span className="ng-num text-xl font-semibold text-[#ffd56b]" data-testid="doc-total">
+          <span className="ng-num text-xl font-semibold text-[color:var(--ng-gold-soft)]" data-testid="doc-total">
             {money2(data.totals.total)}
           </span>
         </div>
@@ -226,7 +226,7 @@ function DocView({ type, refKey, onOpen }: { type: string; refKey: string; onOpe
               </thead>
               <tbody>
                 {data.postings.map((p) => (
-                  <tr key={p.n} className="border-t border-[rgba(80,140,240,0.14)]">
+                  <tr key={p.n} className="border-t border-[rgb(var(--ng-line-rgb)/0.14)]">
                     <td className="px-3 py-1.5" title={p.debit.code ? `Данс ${p.debit.code}` : undefined}>
                       {p.debit.name}
                     </td>
@@ -258,7 +258,7 @@ function Row({ label, value }: { label: string; value: string }) {
 function ItemButton({ line, onOpen }: { line: DocDetail["lines"][number]; onOpen: DrawerApi }) {
   if (!line.itemKey) return <span className="text-text">{line.item}</span>;
   return (
-    <button type="button" onClick={() => onOpen.openItem({ key: line.itemKey, name: line.item })} className="focus-ring min-w-0 rounded text-left text-text underline decoration-[rgba(255,213,107,0.45)] decoration-dotted underline-offset-4 hover:text-[#ffd56b]" title="Барааны түүх харах">
+    <button type="button" onClick={() => onOpen.openItem({ key: line.itemKey, name: line.item })} className="focus-ring min-w-0 rounded text-left text-text underline decoration-[rgb(var(--ng-gold-rgb)/0.45)] decoration-dotted underline-offset-4 hover:text-[color:var(--ng-gold-soft)]" title="Барааны түүх харах">
       {line.item}
     </button>
   );
@@ -278,7 +278,7 @@ function ItemView({ item, onOpen }: { item: Extract<DrawerView, { kind: "item" }
   return (
     <div className="space-y-4">
       <header className="flex items-start gap-3">
-        <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[rgba(255,213,107,0.5)] bg-[linear-gradient(160deg,rgba(245,181,35,0.22),rgba(245,181,35,0.04))] text-[#ffd56b]">
+        <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[rgb(var(--ng-gold-rgb)/0.5)] bg-[linear-gradient(160deg,rgb(var(--ng-gold2-rgb)/0.22),rgb(var(--ng-gold2-rgb)/0.04))] text-[color:var(--ng-gold-soft)]">
           <Package className="size-6" />
         </span>
         <div className="min-w-0">
@@ -297,13 +297,13 @@ function ItemView({ item, onOpen }: { item: Extract<DrawerView, { kind: "item" }
         <>
           <section aria-label="Агуулах бүрийн үлдэгдэл" className="ng-panel rounded-xl p-4">
             <h3 className="flex items-center gap-2 text-sm font-medium text-text">
-              <Warehouse className="size-4 text-[#ffd56b]" aria-hidden />
+              <Warehouse className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
               Агуулах бүрийн одоогийн үлдэгдэл
             </h3>
             {data.balances.length === 0 ? (
               <p className="mt-2 text-sm text-text-muted">Одоогоор үлдэгдэлгүй.</p>
             ) : (
-              <ul className="mt-2 divide-y divide-[rgba(80,140,240,0.18)]">
+              <ul className="mt-2 divide-y divide-[rgb(var(--ng-line-rgb)/0.18)]">
                 {data.balances.map((b) => (
                   <li key={b.warehouse} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2 text-sm">
                     <span className="min-w-0 break-words text-text">{b.warehouse}</span>
@@ -322,7 +322,7 @@ function ItemView({ item, onOpen }: { item: Extract<DrawerView, { kind: "item" }
                 Хөдөлгөөн <span className="ng-num text-xs font-normal text-text-muted">{data.from} — {data.to}</span>
               </h3>
               {monthsBack < 6 && (
-                <button type="button" onClick={() => setMonthsBack((m) => Math.min(6, m + 2))} className="focus-ring h-8 rounded-lg border border-[rgba(80,140,240,0.4)] px-3 text-xs text-text-muted hover:text-text">
+                <button type="button" onClick={() => setMonthsBack((m) => Math.min(6, m + 2))} className="focus-ring h-8 rounded-lg border border-[rgb(var(--ng-line-rgb)/0.4)] px-3 text-xs text-text-muted hover:text-text">
                   Өмнөх саруудыг нэмэх
                 </button>
               )}
@@ -345,7 +345,7 @@ function ItemView({ item, onOpen }: { item: Extract<DrawerView, { kind: "item" }
               <ul className="space-y-2">
                 {data.rows.map((r, i) => (
                   <li key={`${r.ref}-${i}`}>
-                    <button type="button" onClick={() => onOpen.openDoc(r.type, r.ref)} className="focus-ring ng-panel flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors hover:border-[rgba(255,213,107,0.5)]">
+                    <button type="button" onClick={() => onOpen.openDoc(r.type, r.ref)} className="focus-ring ng-panel flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors hover:border-[rgb(var(--ng-gold-rgb)/0.5)]">
                       <ToneIcon tone={r.direction === "in" ? "in" : r.tone === "move" ? "move" : "out"} size="sm" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm text-text">
