@@ -99,12 +99,12 @@ export function SalesLists({ clients, items, onClientDocs, reconciliation }: { c
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen && open === key ? null : key)}
-                  className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-white/[0.03] sm:flex-nowrap"
+                  className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-overlay/[0.03] sm:flex-nowrap"
                 >
                   <Chevron open={isOpen} />
                   <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-2rem)]">
                     <span className="block truncate text-sm text-text max-sm:whitespace-normal">{r.name}</span>
-                    <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/5">
+                    <span className="mt-1 block h-1 overflow-hidden rounded-full bg-overlay/5">
                       <span className="block h-full rounded-full bg-[rgb(var(--color-accent))]" style={{ width: `${Math.max(2, (r.revenue / maxRevenue) * 100)}%` }} />
                     </span>
                   </span>
@@ -136,7 +136,7 @@ export function SalesLists({ clients, items, onClientDocs, reconciliation }: { c
                           </div>
                         ))}
                     {"products" in r && (
-                      <button type="button" onClick={() => onClientDocs(r)} className="focus-ring mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[#ffd56b] hover:underline">
+                      <button type="button" onClick={() => onClientDocs(r)} className="focus-ring mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[color:var(--ng-gold-soft)] hover:underline">
                         <FileText className="size-3.5" /> Борлуулалтын баримтуудыг харах
                       </button>
                     )}
@@ -148,7 +148,7 @@ export function SalesLists({ clients, items, onClientDocs, reconciliation }: { c
         </ul>
       )}
       {/* Жагсаалтын нийлбэр дээд талын Ашигтай таарна: Σ ашиг − харилцагчид хуваарилагдаагүй зардал = нийт ашиг (хайлтаас үл хамаарна) */}
-      <dl className="space-y-1 border-t border-border bg-white/[0.02] px-4 py-3 text-sm">
+      <dl className="space-y-1 border-t border-border bg-overlay/[0.02] px-4 py-3 text-sm">
         <div className="flex items-center justify-between gap-3 text-text-muted">
           <dt>{mode === "clients" ? "Бүх харилцагчийн ашгийн нийлбэр" : "Бүх бүтээгдэхүүний ашгийн нийлбэр"}</dt>
           <dd>
@@ -174,7 +174,7 @@ export function SalesLists({ clients, items, onClientDocs, reconciliation }: { c
         </div>
       </dl>
       {list.length > shown && (
-        <button type="button" onClick={() => setShown((s) => s + PAGE * 2)} className="focus-ring min-h-11 w-full border-t border-border px-4 text-left text-xs text-[#ffd56b] hover:underline">
+        <button type="button" onClick={() => setShown((s) => s + PAGE * 2)} className="focus-ring min-h-11 w-full border-t border-border px-4 text-left text-xs text-[color:var(--ng-gold-soft)] hover:underline">
           Цааш харуулах ({list.length - shown})
         </button>
       )}

@@ -29,8 +29,8 @@ export function Sparkline({ values, className }: { values: number[]; className?:
         </linearGradient>
       </defs>
       <polygon points={`0,${H} ${line} ${W},${H}`} fill={`url(#${id}-a)`} />
-      <polyline points={line} fill="none" stroke="#ffd56b" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-      <circle cx={last[0]} cy={last[1]} r="3.2" fill="#ffd56b" vectorEffect="non-scaling-stroke" />
+      <polyline points={line} fill="none" stroke="var(--ng-gold-soft)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <circle cx={last[0]} cy={last[1]} r="3.2" fill="var(--ng-gold-soft)" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -41,7 +41,7 @@ export function Delta({ pct, costLike = false }: { pct: number; costLike?: boole
   const good = pct === 0 ? null : costLike ? !up : up;
   const Icon = pct === 0 ? Minus : up ? ArrowUpRight : ArrowDownRight;
   return (
-    <span className={cn("inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-semibold ng-num", good === null ? "bg-white/5 text-text-muted" : good ? "bg-success/15 text-success" : "bg-danger/15 text-danger")}>
+    <span className={cn("inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-semibold ng-num", good === null ? "bg-overlay/5 text-text-muted" : good ? "bg-success/15 text-success" : "bg-danger/15 text-danger")}>
       <Icon className="size-3" />
       {up ? "+" : ""}
       {pct.toFixed(1)}%
@@ -50,7 +50,7 @@ export function Delta({ pct, costLike = false }: { pct: number; costLike?: boole
 }
 
 const TONE_ICON: Record<string, string> = {
-  neutral: "bg-white/5 text-text-muted",
+  neutral: "bg-overlay/5 text-text-muted",
   accent: "bg-accent/15 text-accent",
   success: "bg-success/15 text-success",
   warning: "bg-warning/15 text-warning",
@@ -111,11 +111,11 @@ export function FinanceKpi({
             },
           }
         : {})}
-      className={cn("ng-kpi relative min-w-0 overflow-hidden rounded-[17px] border p-4 transition-colors", onClick && "focus-ring cursor-pointer", featured ? "ng-glow-gold border-[rgba(255,213,107,0.55)] bg-[linear-gradient(150deg,#2a2208_0%,#0d1a36_55%,#061229_100%)]" : "border-[rgba(80,140,240,0.4)] bg-[linear-gradient(160deg,#0b1d3f_0%,#061229_100%)] hover:border-[rgba(255,213,107,0.4)]")}>
+      className={cn("ng-kpi relative min-w-0 overflow-hidden rounded-[17px] border p-4 transition-colors", onClick && "focus-ring cursor-pointer", featured ? "ng-kpi--featured ng-glow-gold border-[rgb(var(--ng-gold-rgb)/0.55)]" : "ng-kpi--plain border-[rgb(var(--ng-line-rgb)/0.4)] hover:border-[rgb(var(--ng-gold-rgb)/0.4)]")}>
       {featured && spark && <Sparkline values={spark} className="absolute inset-x-0 bottom-0 h-[48%] w-full opacity-80" />}
-      {!featured && <Icon aria-hidden strokeWidth={1} className="pointer-events-none absolute -bottom-3 -right-2 size-20 text-[rgba(100,160,255,0.16)]" />}
+      {!featured && <Icon aria-hidden strokeWidth={1} className="pointer-events-none absolute -bottom-3 -right-2 size-20 text-[rgb(var(--ng-line-rgb)/0.16)]" />}
       <div className="relative flex items-start gap-3 max-sm:flex-col max-sm:gap-2">
-        <div className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border max-sm:size-9", featured ? "border-[rgba(255,213,107,0.5)] bg-[rgba(245,181,35,0.14)] text-[#ffd56b]" : cn("border-[rgba(80,140,240,0.3)]", TONE_ICON[tone]))}>
+        <div className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border max-sm:size-9", featured ? "border-[rgb(var(--ng-gold-rgb)/0.5)] bg-[rgb(var(--ng-gold2-rgb)/0.14)] text-[color:var(--ng-gold-soft)]" : cn("border-[rgb(var(--ng-line-rgb)/0.3)]", TONE_ICON[tone]))}>
           <Icon className="size-5" />
         </div>
         <div className="min-w-0">
@@ -137,7 +137,7 @@ export function RankBadge({ n }: { n: number }) {
     <span
       className={cn(
         "ng-num inline-flex size-6 items-center justify-center rounded-full border text-[11px] font-bold",
-        n === 1 ? "border-[#ffd56b] bg-[linear-gradient(180deg,#ffd56b,#f5b523)] text-[#1b1403]" : n <= 3 ? "border-[rgba(255,213,107,0.55)] bg-[rgba(245,181,35,0.12)] text-[#ffd56b]" : "border-[rgba(80,140,240,0.4)] bg-[rgba(80,140,240,0.1)] text-text-muted"
+        n === 1 ? "border-[color:var(--ng-gold-soft)] bg-[linear-gradient(180deg,var(--ng-gold-soft),#f5b523)] text-[color:var(--ng-on-gold)]" : n <= 3 ? "border-[rgb(var(--ng-gold-rgb)/0.55)] bg-[rgb(var(--ng-gold2-rgb)/0.12)] text-[color:var(--ng-gold-soft)]" : "border-[rgb(var(--ng-line-rgb)/0.4)] bg-[rgb(var(--ng-line-rgb)/0.1)] text-text-muted"
       )}
     >
       {n}
@@ -188,7 +188,7 @@ export function ViewToggle({ value, onChange }: { value: ViewMode; onChange: (v:
           type="button"
           aria-pressed={value === v}
           onClick={() => onChange(v)}
-          className={cn("focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm transition-colors", value === v ? "bg-[rgba(245,181,35,0.16)] text-[#ffd56b] shadow-[0_0_0_1px_rgba(255,213,107,0.5)_inset]" : "text-text-muted hover:text-text")}
+          className={cn("focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm transition-colors", value === v ? "bg-[rgb(var(--ng-gold2-rgb)/0.16)] text-[color:var(--ng-gold-soft)] shadow-[0_0_0_1px_rgb(var(--ng-gold-rgb)/0.5)_inset]" : "text-text-muted hover:text-text")}
         >
           <Icon className="size-4" />
           {label}
@@ -209,7 +209,7 @@ export function SegmentedTabs<T extends string>({ value, onChange, tabs, label }
           role="tab"
           aria-selected={value === v}
           onClick={() => onChange(v)}
-          className={cn("focus-ring inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm transition-colors max-sm:flex-1 max-sm:justify-center max-sm:px-2 whitespace-nowrap", value === v ? "bg-[rgba(245,181,35,0.16)] text-[#ffd56b] shadow-[0_0_0_1px_rgba(255,213,107,0.5)_inset]" : "text-text-muted hover:text-text")}
+          className={cn("focus-ring inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm transition-colors max-sm:flex-1 max-sm:justify-center max-sm:px-2 whitespace-nowrap", value === v ? "bg-[rgb(var(--ng-gold2-rgb)/0.16)] text-[color:var(--ng-gold-soft)] shadow-[0_0_0_1px_rgb(var(--ng-gold-rgb)/0.5)_inset]" : "text-text-muted hover:text-text")}
         >
           {Icon && <Icon className="size-4 max-sm:hidden" aria-hidden />}
           {shortLabel ? (

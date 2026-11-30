@@ -121,7 +121,7 @@ export default function SalesPage() {
               {docClient && (
                 <div id="sales-documents" className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <FileText className="size-4 text-[#ffd56b]" aria-hidden />
+                    <FileText className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
                     <span className="font-medium text-text">{docClient.name}</span>
                     <span className="text-text-muted">· борлуулалтын баримтууд · {formatMoneyFull(docClient.revenue)}</span>
                     <button type="button" onClick={() => setDocClient(null)} className="focus-ring min-h-9 rounded-lg px-2 text-xs text-text-muted hover:text-text">

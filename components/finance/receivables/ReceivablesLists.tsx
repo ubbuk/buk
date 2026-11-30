@@ -17,7 +17,7 @@ const ORDER: AgingKey[] = ["b0_30", "b31_60", "b61_90", "b90", "unknown"];
 /** Харилцагчийн өрийн насны зурвас (0–30 → 90+ ).: өнгө бүр нэг насны бүлэг */
 function AgeBar({ aging, total }: { aging: CustomerView["aging"]; total: number }) {
   return (
-    <span className="mt-1 flex h-1.5 overflow-hidden rounded-full bg-white/5" aria-hidden>
+    <span className="mt-1 flex h-1.5 overflow-hidden rounded-full bg-overlay/5" aria-hidden>
       {ORDER.map((k) => (aging[k] > 0 ? <span key={k} style={{ width: `${(aging[k] / Math.max(total, 1)) * 100}%`, background: AGING_COLOR[k] }} /> : null))}
     </span>
   );
@@ -101,7 +101,7 @@ export function ReceivablesLists({
           />
         </label>
         {bucket && tab === "debt" && (
-          <button type="button" onClick={() => onBucket(null)} className="focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[rgba(80,140,240,0.4)] px-3 text-xs text-text">
+          <button type="button" onClick={() => onBucket(null)} className="focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[rgb(var(--ng-line-rgb)/0.4)] px-3 text-xs text-text">
             <i className="size-2 rounded-full" style={{ background: AGING_COLOR[bucket] }} /> {AGING_LABEL[bucket]} <X className="size-3" aria-hidden />
           </button>
         )}
@@ -120,7 +120,7 @@ export function ReceivablesLists({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? null : key)}
-                  className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-white/[0.03] sm:flex-nowrap"
+                  className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-overlay/[0.03] sm:flex-nowrap"
                 >
                   <ChevronRight aria-hidden className={cn("size-4 shrink-0 text-text-muted transition-transform", isOpen && "rotate-90")} />
                   <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-2rem)]">
@@ -128,7 +128,7 @@ export function ReceivablesLists({
                     {tab === "debt" ? (
                       <AgeBar aging={c.aging} total={c.balance} />
                     ) : (
-                      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/5">
+                      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-overlay/5">
                         <span className="block h-full rounded-full bg-[rgb(var(--color-accent))]" style={{ width: `${Math.max(2, (Math.abs(c.balance) / max) * 100)}%` }} />
                       </span>
                     )}
@@ -150,7 +150,7 @@ export function ReceivablesLists({
                       ))}
                     {tab === "debt" && c.aging.oldestDays !== null && <p className="pt-1">Хамгийн хуучин төлөгдөөгүй борлуулалт {c.aging.oldestDays} хоногийн өмнөх</p>}
                     {c.key && (
-                      <button type="button" onClick={() => onDocs(c)} className="focus-ring mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[#ffd56b] hover:underline">
+                      <button type="button" onClick={() => onDocs(c)} className="focus-ring mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[color:var(--ng-gold-soft)] hover:underline">
                         <FileText className="size-3.5" aria-hidden /> Борлуулалт, төлбөрийн баримтуудыг харах
                       </button>
                     )}
@@ -162,7 +162,7 @@ export function ReceivablesLists({
         </ul>
       )}
       {list.length > shown && (
-        <button type="button" onClick={() => setShown((s) => s + PAGE * 2)} className="focus-ring min-h-11 w-full border-t border-border px-4 text-left text-xs text-[#ffd56b] hover:underline">
+        <button type="button" onClick={() => setShown((s) => s + PAGE * 2)} className="focus-ring min-h-11 w-full border-t border-border px-4 text-left text-xs text-[color:var(--ng-gold-soft)] hover:underline">
           Цааш харуулах ({list.length - shown})
         </button>
       )}

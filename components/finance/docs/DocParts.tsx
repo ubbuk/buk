@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 const TONE: Record<DocTone, { icon: LucideIcon; box: string; text: string; word: string }> = {
   in: { icon: ArrowDownToLine, box: "border-success/40 bg-success/15", text: "text-success", word: "Орлого" },
   out: { icon: ArrowUpFromLine, box: "border-danger/40 bg-danger/15", text: "text-danger", word: "Зарлага" },
-  move: { icon: ArrowLeftRight, box: "border-[rgba(106,167,255,0.5)] bg-[rgba(80,140,240,0.18)]", text: "text-[#6aa7ff]", word: "Шилжүүлэг" },
-  other: { icon: FileText, box: "border-border bg-white/5", text: "text-text-muted", word: "Бусад" },
+  move: { icon: ArrowLeftRight, box: "border-[rgb(var(--ng-line-rgb)/0.5)] bg-[rgb(var(--ng-line-rgb)/0.18)]", text: "text-sky-700 dark:text-[#6aa7ff]", word: "Шилжүүлэг" },
+  other: { icon: FileText, box: "border-border bg-overlay/5", text: "text-text-muted", word: "Бусад" },
 };
 
 export const toneText = (tone: DocTone) => TONE[tone].text;

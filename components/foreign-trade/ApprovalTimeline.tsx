@@ -54,7 +54,7 @@ export function ApprovalTimeline({ order }: { order: FtOrderView }) {
           <span className="inline-flex items-center gap-2 text-base text-text-muted">
             <UserRound className="size-4" />
             <span>
-              Хүлээгдэж буй: <strong className="font-semibold text-amber-300">{WAITING_FOR[order.status]}</strong>
+              Хүлээгдэж буй: <strong className="font-semibold text-amber-700 dark:text-amber-300">{WAITING_FOR[order.status]}</strong>
             </span>
           </span>
         )

@@ -42,7 +42,7 @@ export function PayrollBreakdown({ parts, onDocs }: { parts: PayrollPartView[]; 
               type="button"
               onClick={() => onDocs(p)}
               title={`Нягтланд: ${PAYROLL_PART_ACCOUNT[p.id]} данс · баримтуудыг харах`}
-              className="focus-ring group flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-white/[0.03] sm:flex-nowrap"
+              className="focus-ring group flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-overlay/[0.03] sm:flex-nowrap"
             >
               <span className="min-w-0 flex-1 max-sm:basis-full">
                 <span className="flex items-center gap-2 text-sm text-text">
@@ -50,14 +50,14 @@ export function PayrollBreakdown({ parts, onDocs }: { parts: PayrollPartView[]; 
                   <span className="min-w-0 truncate max-sm:whitespace-normal">{p.label}</span>
                   <span className="shrink-0 text-[11px] text-text-muted">{p.share.toFixed(1)}%</span>
                 </span>
-                <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/5" aria-hidden>
+                <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-overlay/5" aria-hidden>
                   <span className="block h-full rounded-full" style={{ width: p.amount > 0 ? `${Math.max(2, (p.amount / max) * 100)}%` : 0, background: PART_COLOR[p.id] }} />
                 </span>
               </span>
               <span className="flex shrink-0 items-center gap-3 max-sm:w-full max-sm:justify-between">
                 <Change pct={p.changePct} prev={p.prevAmount} />
                 <Amount value={p.amount} className="text-sm font-semibold text-text" />
-                <FileText className="size-3.5 shrink-0 text-[#ffd56b] opacity-60 group-hover:opacity-100" aria-hidden />
+                <FileText className="size-3.5 shrink-0 text-[color:var(--ng-gold-soft)] opacity-60 group-hover:opacity-100" aria-hidden />
               </span>
             </button>
           </li>

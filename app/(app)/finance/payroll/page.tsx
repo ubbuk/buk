@@ -204,7 +204,7 @@ export default function PayrollPage() {
           {docs && (
             <div id="payroll-documents" className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-sm">
-                <FileText className="size-4 text-[#ffd56b]" aria-hidden />
+                <FileText className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
                 <span className="font-medium text-text">{docs.label}</span>
                 <span className="text-text-muted">· Нягтланд: {PAYROLL_PART_ACCOUNT[docs.id]} данс</span>
                 <button type="button" onClick={() => setDocs(null)} className="focus-ring min-h-9 rounded-lg px-2 text-xs text-text-muted hover:text-text">
@@ -235,7 +235,7 @@ export default function PayrollPage() {
                         type="button"
                         aria-pressed={series === c.id}
                         onClick={() => setSeries(c.id)}
-                        className={cn("focus-ring inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs text-text-muted hover:text-text", series === c.id ? "border-[rgba(255,213,107,0.6)] bg-white/[0.05] text-text" : "border-border")}
+                        className={cn("focus-ring inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs text-text-muted hover:text-text", series === c.id ? "border-[rgb(var(--ng-gold-rgb)/0.6)] bg-overlay/[0.05] text-text" : "border-border")}
                       >
                         {c.id && <i className="size-2 rounded-full" style={{ background: PART_COLOR[c.id as keyof typeof PART_COLOR] }} aria-hidden />}
                         {c.label}
@@ -266,7 +266,7 @@ export default function PayrollPage() {
             <DataTable
               heading={
                 <>
-                  <Building2 className="size-4 text-[#ffd56b]" />
+                  <Building2 className="size-4 text-[color:var(--ng-gold-soft)]" />
                   Хэлтсээр бодсон цалин
                   <span className="text-xs font-normal text-text-muted">1С-ээс шууд уншсан, хадгалагдаагүй</span>
                 </>
@@ -284,7 +284,7 @@ export default function PayrollPage() {
 
       {section === "employees" && (
         <>
-          <div className="rounded-2xl border border-[rgba(255,213,107,0.35)] bg-[rgba(245,181,35,0.06)] px-5 py-3 text-xs leading-relaxed text-text-muted">
+          <div className="rounded-2xl border border-[rgb(var(--ng-gold-rgb)/0.35)] bg-[rgb(var(--ng-gold2-rgb)/0.06)] px-5 py-3 text-xs leading-relaxed text-text-muted">
             <p>
               <span className="text-text">Бодсон цалинг ажилтнаар 1С-д бүртгэдэггүй:</span> бодолт хэлтсээр нэгтгэгдсэн байдаг тул энд зөвхөн ажилтан бүрт олгосон цалин ба одоогийн үлдэгдэл харагдана. Ажилтанд холбогдоогүй бичилтүүд «{UNATTRIBUTED}» мөрөнд.
             </p>
@@ -296,7 +296,7 @@ export default function PayrollPage() {
               <DataTable
                 heading={
                   <>
-                    <Users className="size-4 text-[#ffd56b]" />
+                    <Users className="size-4 text-[color:var(--ng-gold-soft)]" />
                     Ажилтнаар олгосон ба үлдэгдэл
                     <span className={Math.abs(employees.data.check.difference) < 1 ? "text-xs font-normal text-success" : "text-xs font-normal text-warning"}>
                       {Math.abs(employees.data.check.difference) < 1 ? `Нийлбэр 1С-ийн үлдэгдэлтэй таарсан (${employees.data.asOf})` : `1С-ийн үлдэгдэлтэй ${formatMoneyShort(employees.data.check.difference)} зөрүүтэй`}
@@ -318,7 +318,7 @@ export default function PayrollPage() {
               <DataTable
                 heading={
                   <>
-                    <CalendarDays className="size-4 text-[#ffd56b]" />
+                    <CalendarDays className="size-4 text-[color:var(--ng-gold-soft)]" />
                     {person.name}: сар бүрийн задаргаа
                     <button type="button" className="focus-ring ml-2 rounded-lg border border-border px-2 py-0.5 text-xs text-text-muted hover:text-text" onClick={() => setPicked(null)}>
                       Хаах

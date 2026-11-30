@@ -87,7 +87,7 @@ export function ExpenseCategories({ categories, onDocs }: { categories: ExpenseC
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(open === c.id ? null : c.id)}
-                  className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-white/[0.03] sm:flex-nowrap"
+                  className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-overlay/[0.03] sm:flex-nowrap"
                 >
                   <ChevronRight aria-hidden className={cn("size-4 shrink-0 text-text-muted transition-transform", isOpen && "rotate-90")} />
                   <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-2rem)]">
@@ -96,7 +96,7 @@ export function ExpenseCategories({ categories, onDocs }: { categories: ExpenseC
                       <span className="min-w-0 truncate max-sm:whitespace-normal">{c.label}</span>
                       <span className="shrink-0 text-[11px] text-text-muted">{c.share.toFixed(1)}%</span>
                     </span>
-                    <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/5" aria-hidden>
+                    <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-overlay/5" aria-hidden>
                       <span className="block h-full rounded-full" style={{ width: `${Math.max(2, (c.amount / max) * 100)}%`, background: CATEGORY_COLOR[c.id] }} />
                     </span>
                   </span>
@@ -114,12 +114,12 @@ export function ExpenseCategories({ categories, onDocs }: { categories: ExpenseC
                           type="button"
                           onClick={() => onDocs(i)}
                           title={`Нягтланд: ${i.account} данс · баримтуудыг харах`}
-                          className="focus-ring group flex min-h-9 w-full flex-wrap items-center gap-x-3 gap-y-0.5 rounded-lg px-2 py-1 text-left hover:bg-white/[0.04] sm:flex-nowrap"
+                          className="focus-ring group flex min-h-9 w-full flex-wrap items-center gap-x-3 gap-y-0.5 rounded-lg px-2 py-1 text-left hover:bg-overlay/[0.04] sm:flex-nowrap"
                         >
                           <span className="min-w-0 flex-1 truncate text-text max-sm:basis-full max-sm:whitespace-normal">{i.name}</span>
                           <Change pct={i.changePct} prev={i.prevAmount} />
                           <Amount value={i.amount} className="shrink-0 text-text-muted" />
-                          <FileText className="size-3.5 shrink-0 text-[#ffd56b] opacity-60 group-hover:opacity-100" aria-hidden />
+                          <FileText className="size-3.5 shrink-0 text-[color:var(--ng-gold-soft)] opacity-60 group-hover:opacity-100" aria-hidden />
                         </button>
                       </li>
                     ))}

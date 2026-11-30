@@ -89,7 +89,7 @@ export default function ExpensesPage() {
                     <Card className="col-span-2 min-w-0">
                       <CardBody className="space-y-2 !py-3">
                         <p className="flex items-center gap-2 text-xs font-medium text-text-muted">
-                          <Trophy className="size-4 text-[#ffd56b]" aria-hidden /> Хамгийн том 3 ангилал
+                          <Trophy className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden /> Хамгийн том 3 ангилал
                         </p>
                         {data.top.length === 0 && <p className="text-sm text-text-muted">Энэ сард зардал бүртгэгдээгүй</p>}
                         {data.top.map((t, i) => (
@@ -112,7 +112,7 @@ export default function ExpensesPage() {
                   <span className="text-text-muted">Борлуулсан бүтээгдэхүүний өртөг</span>
                   <Amount value={data.cogs.amount} className="font-semibold text-text" />
                   <span className="text-[11px] text-text-muted">үйл ажиллагааны зардалд ороогүй ·</span>
-                  <Link href="/finance/sales" className="focus-ring text-xs text-[#ffd56b] hover:underline">
+                  <Link href="/finance/sales" className="focus-ring text-xs text-[color:var(--ng-gold-soft)] hover:underline">
                     Борлуулалт табд дэлгэрэнгүй
                   </Link>
                 </div>
@@ -148,7 +148,7 @@ export default function ExpensesPage() {
                             type="button"
                             aria-pressed={series === c.id}
                             onClick={() => setSeries(c.id)}
-                            className={cn("focus-ring inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs text-text-muted hover:text-text", series === c.id ? "border-[rgba(255,213,107,0.6)] bg-white/[0.05] text-text" : "border-border")}
+                            className={cn("focus-ring inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs text-text-muted hover:text-text", series === c.id ? "border-[rgb(var(--ng-gold-rgb)/0.6)] bg-overlay/[0.05] text-text" : "border-border")}
                           >
                             {c.id && <i className="size-2 rounded-full" style={{ background: CATEGORY_COLOR[c.id] }} aria-hidden />}
                             {c.label}
@@ -187,7 +187,7 @@ export default function ExpensesPage() {
               {docs && (
                 <div id="expense-documents" className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <FileText className="size-4 text-[#ffd56b]" aria-hidden />
+                    <FileText className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
                     <span className="font-medium text-text">{docs.name}</span>
                     <span className="text-text-muted">· Нягтланд: {docs.account} данс</span>
                     <button type="button" onClick={() => setDocs(null)} className="focus-ring min-h-9 rounded-lg px-2 text-xs text-text-muted hover:text-text">

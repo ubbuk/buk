@@ -172,7 +172,7 @@ export function CashEntries({ month, filter, onFilter, version, accountId, from,
                   onClick={() => onFilter({ ...filter, flow: o.flow })}
                   className={cn(
                     "focus-ring min-h-9 min-w-0 flex-auto whitespace-nowrap rounded-lg px-1 text-xs font-medium transition-colors sm:px-3 sm:text-sm",
-                    on ? (o.flow === "inflow" ? "bg-success/15 text-success" : o.flow === "outflow" ? "bg-danger/15 text-danger" : "bg-white/10 text-text") : "text-text-muted hover:text-text"
+                    on ? (o.flow === "inflow" ? "bg-success/15 text-success" : o.flow === "outflow" ? "bg-danger/15 text-danger" : "bg-overlay/10 text-text") : "text-text-muted hover:text-text"
                   )}
                 >
                   {o.label}
@@ -185,7 +185,7 @@ export function CashEntries({ month, filter, onFilter, version, accountId, from,
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-text-muted">Шүүлт:</span>
             {chips.map((c) => (
-              <span key={c} className="rounded-full border border-[rgba(80,140,240,0.4)] px-2.5 py-0.5 text-text">
+              <span key={c} className="rounded-full border border-[rgb(var(--ng-line-rgb)/0.4)] px-2.5 py-0.5 text-text">
                 {c}
               </span>
             ))}
@@ -219,13 +219,13 @@ export function CashEntries({ month, filter, onFilter, version, accountId, from,
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? null : e.id)}
-                  className="focus-ring flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-white/[0.03]"
+                  className="focus-ring flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-overlay/[0.03]"
                 >
                   <span className="ng-num w-[4.6rem] shrink-0 text-xs text-text-muted">{e.date.slice(5)}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm text-text">{e.counterpart}</span>
                     <span className="block truncate text-xs text-text-muted">
-                      <span className="mr-1.5 rounded bg-white/5 px-1.5 py-px text-[10px] text-text-muted">{e.categoryLabel}</span>
+                      <span className="mr-1.5 rounded bg-overlay/5 px-1.5 py-px text-[10px] text-text-muted">{e.categoryLabel}</span>
                       {e.memo}
                     </span>
                     {e.fees && (
@@ -245,7 +245,7 @@ export function CashEntries({ month, filter, onFilter, version, accountId, from,
                             setFeesOpen(feesOpen === e.id ? null : e.id);
                           }
                         }}
-                        className="mt-1 inline-flex min-h-6 cursor-pointer items-center rounded-full border border-[rgba(255,213,107,0.4)] px-2 text-[11px] text-[#ffd56b] hover:bg-white/5"
+                        className="mt-1 inline-flex min-h-6 cursor-pointer items-center rounded-full border border-[rgb(var(--ng-gold-rgb)/0.4)] px-2 text-[11px] text-[color:var(--ng-gold-soft)] hover:bg-overlay/5"
                       >
                         + шимтгэл {formatMoneyShort(e.fees.total)} ({e.fees.count})
                       </span>
@@ -278,7 +278,7 @@ export function CashEntries({ month, filter, onFilter, version, accountId, from,
                   </div>
                 )}
                 {isOpen && (
-                  <div className="space-y-1 bg-white/[0.02] px-4 pb-3 pl-[6.1rem] text-xs text-text-muted">
+                  <div className="space-y-1 bg-overlay/[0.02] px-4 pb-3 pl-[6.1rem] text-xs text-text-muted">
                     <p>
                       Данс: <span className="text-text">{e.account}</span>
                       {e.article && (

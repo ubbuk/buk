@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import Crosshair from "@/components/ui/Crosshair";
 import StrokeText from "@/components/ui/StrokeText";
 import {
@@ -103,6 +104,7 @@ function HotspotChip({
   topPct: number;
   delay: number;
 }) {
+  const labelStroke = useTheme().theme === "light" ? "#0E7490" : "#22D3EE";
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -135,7 +137,7 @@ function HotspotChip({
             trigger="hover"
             fillMode="wipe"
             wipeFrom="left"
-            strokeColor="#22D3EE"
+            strokeColor={labelStroke}
             fontSize={13}
             fontWeight={600}
             letterSpacing={0}
@@ -155,6 +157,7 @@ export function IndustrialCommandCenter({
   role: string | undefined;
   kpis: { pendingApproval: number; pendingAccounting: number };
 }) {
+  const labelStroke = useTheme().theme === "light" ? "#0E7490" : "#22D3EE";
   const [imageOk, setImageOk] = useState(true);
   const heroRef = useRef<HTMLDivElement>(null);
   // Hero зураг болон 3D загвар бүх эрхэд адилхан харагдана; зөвхөн дээр нь
@@ -293,7 +296,7 @@ export function IndustrialCommandCenter({
                   trigger="mount"
                   fillMode="wipe"
                   wipeFrom="left"
-                  strokeColor="#22D3EE"
+                  strokeColor={labelStroke}
                   fontSize={12}
                   fontWeight={500}
                   letterSpacing={0}

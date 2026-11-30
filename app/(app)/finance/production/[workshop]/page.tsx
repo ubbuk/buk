@@ -206,7 +206,7 @@ function WorkshopPage() {
                 type="button"
                 aria-expanded={moreOpen}
                 onClick={() => setMoreOpen((v) => !v)}
-                className="focus-ring flex min-h-14 w-full items-center gap-2 px-5 py-3 text-left text-sm font-semibold text-text hover:bg-white/[0.03]"
+                className="focus-ring flex min-h-14 w-full items-center gap-2 px-5 py-3 text-left text-sm font-semibold text-text hover:bg-overlay/[0.03]"
               >
                 <ChevronRight aria-hidden className={cn("size-4 text-text-muted transition-transform", moreOpen && "rotate-90")} />
                 Дэлгэрэнгүй
@@ -218,13 +218,13 @@ function WorkshopPage() {
                     <div className="space-y-4">
                       <p className="text-xs text-text-muted">Комплектаци: бракаас, засвараас бэлэн болгосон (гарцын тоонд нэмэгдээгүй)</p>
                       <div className="overflow-hidden rounded-lg border border-border">
-                        <p className="border-b border-border bg-white/[0.02] px-4 py-2 text-sm text-text">
+                        <p className="border-b border-border bg-overlay/[0.02] px-4 py-2 text-sm text-text">
                           {mnDate(data.day)}: <span className="ng-num">{convSummary(card.convDay)}</span>
                         </p>
                         {card.convDay.products.length > 0 ? <ConvProductLines products={card.convDay.products} /> : <p className="px-4 py-3 text-sm text-text-muted">Энэ өдөр шилжүүлэг байхгүй</p>}
                       </div>
                       <div className="overflow-hidden rounded-lg border border-border">
-                        <p className="border-b border-border bg-white/[0.02] px-4 py-2 text-sm text-text">
+                        <p className="border-b border-border bg-overlay/[0.02] px-4 py-2 text-sm text-text">
                           {Number(data.day.slice(5, 7))}-р сар: <span className="ng-num">{convSummary(card.convMonth)}</span>
                         </p>
                         {card.convMonth.products.length > 0 ? (

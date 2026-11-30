@@ -47,7 +47,7 @@ function IdleNote({ mode, period, now, lastMove, onGo }: { mode: "day" | "month"
         ) : null}
       </p>
       {lastMove && (
-        <button type="button" onClick={() => onGo(lastMove.date)} className="focus-ring ng-panel inline-flex min-h-11 items-center rounded-xl px-4 text-sm text-[#ffd56b] hover:bg-white/5">
+        <button type="button" onClick={() => onGo(lastMove.date)} className="focus-ring ng-panel inline-flex min-h-11 items-center rounded-xl px-4 text-sm text-[color:var(--ng-gold-soft)] hover:bg-overlay/5">
           Сүүлийн гүйлгээ рүү очих
         </button>
       )}
@@ -76,7 +76,7 @@ function AccountPage() {
   const setDay = (d: string) => go(d === now ? {} : { day: d });
   // «Энэ сар» горимд өдөр сонгогч сарын сүүлчийн (эсвэл өнөөдрийн) өдрийг заана
   const pseudoDay = mode === "day" ? day : month === now.slice(0, 7) ? now : monthRange(month).to;
-  const chip = cn("focus-ring ng-panel h-11 rounded-xl px-3.5 text-sm", mode === "month" ? "border-[rgba(255,213,107,0.6)] text-[#ffd56b]" : "text-text-muted hover:text-text");
+  const chip = cn("focus-ring ng-panel h-11 rounded-xl px-3.5 text-sm", mode === "month" ? "border-[rgb(var(--ng-gold-rgb)/0.6)] text-[color:var(--ng-gold-soft)]" : "text-text-muted hover:text-text");
   const acc = data?.account;
 
   return (

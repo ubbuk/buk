@@ -56,8 +56,8 @@ export function MonthBar({ month, current, onMonth }: { month: string; current: 
         <button type="button" aria-label="Өмнөх сар" disabled={!prev} onClick={() => prev && onMonth(prev)} className={arrow}>
           <ChevronLeft className="size-4" />
         </button>
-        <label className="ng-panel focus-within:ring-2 focus-within:ring-[rgba(255,213,107,0.6)] relative flex h-10 cursor-pointer items-center gap-2.5 rounded-xl pl-3.5 pr-4 text-sm text-text">
-          <CalendarDays className="size-4 text-[#ffd56b]" />
+        <label className="ng-panel focus-within:ring-2 focus-within:ring-[rgb(var(--ng-gold-rgb)/0.6)] relative flex h-10 cursor-pointer items-center gap-2.5 rounded-xl pl-3.5 pr-4 text-sm text-text">
+          <CalendarDays className="size-4 text-[color:var(--ng-gold-soft)]" />
           <span className="ng-num">{month}</span>
           <input
             type="month"
@@ -117,10 +117,10 @@ export function ProductionGridView({
   onDay: (day: string) => void;
   onCard: (card: string) => void;
 }) {
-  const sticky = "sticky left-0 z-10 shadow-[1px_0_0_rgba(80,140,240,0.25)]";
+  const sticky = "sticky left-0 z-10 shadow-[1px_0_0_rgb(var(--ng-line-rgb)/0.25)]";
   // Түгжигдсэн багана ЗААВАЛ тод (opaque) дэвсгэртэй: үгүй бол гүйлгэсэн өдрүүд цехийн нэрний дээгүүр харагдана
-  const stickyBg = { backgroundColor: "#0a1a3c" };
-  const colTone = (date: string) => cn(isWeekend(date) && "bg-white/[0.035] text-text-muted", date === today && "shadow-[inset_1px_0_0_#ffd56b,inset_-1px_0_0_#ffd56b]", date === selectedDay && "bg-[rgba(245,181,35,0.1)]");
+  const stickyBg = { backgroundColor: "rgb(var(--ng-sticky))" };
+  const colTone = (date: string) => cn(isWeekend(date) && "bg-overlay/[0.035] text-text-muted", date === today && "shadow-[inset_1px_0_0_var(--ng-gold-soft),inset_-1px_0_0_var(--ng-gold-soft)]", date === selectedDay && "bg-[rgb(var(--ng-gold2-rgb)/0.1)]");
   const dot = <span className="absolute right-1 top-1 size-1.5 rounded-full bg-[#fb923c]" title="Нягтлан батлаагүй баримт орсон" aria-label="Нягтлан батлаагүй" />;
   const cellBox = "relative z-0 flex min-h-11 w-full min-w-[3.1rem] flex-col items-center justify-center px-1 py-1";
 
@@ -139,7 +139,7 @@ export function ProductionGridView({
         onClick={() => onCell(card, date)}
         aria-label={`${card}, ${date}`}
         aria-pressed={selectedDay === date && selectedCard === card}
-        className={cn(cellBox, "focus-ring hover:bg-white/[0.06]", idle ? "text-text-muted" : "text-text", selectedDay === date && selectedCard === card && "bg-[rgba(245,181,35,0.22)] ring-1 ring-inset ring-[#ffd56b]")}
+        className={cn(cellBox, "focus-ring hover:bg-overlay/[0.06]", idle ? "text-text-muted" : "text-text", selectedDay === date && selectedCard === card && "bg-[rgb(var(--ng-gold2-rgb)/0.22)] ring-1 ring-inset ring-[color:var(--ng-gold-soft)]")}
       >
         {inner}
       </button>
@@ -157,8 +157,8 @@ export function ProductionGridView({
               </th>
               {grid.days.map((d) => (
                 <th key={d} scope="col" className={cn("border-b border-border p-0 text-center font-normal", colTone(d))}>
-                  <button type="button" onClick={() => onDay(d)} aria-label={`${d}: бүх цех`} aria-pressed={selectedDay === d && !selectedCard} className={cn("focus-ring flex w-full flex-col items-center px-1 py-1.5 hover:bg-white/[0.06]", d === today && "text-[#ffd56b]")}>
-                    <span className={cn("ng-num text-[11px] font-semibold", d === today ? "text-[#ffd56b]" : "text-text")}>{Number(d.slice(8, 10))}</span>
+                  <button type="button" onClick={() => onDay(d)} aria-label={`${d}: бүх цех`} aria-pressed={selectedDay === d && !selectedCard} className={cn("focus-ring flex w-full flex-col items-center px-1 py-1.5 hover:bg-overlay/[0.06]", d === today && "text-[color:var(--ng-gold-soft)]")}>
+                    <span className={cn("ng-num text-[11px] font-semibold", d === today ? "text-[color:var(--ng-gold-soft)]" : "text-text")}>{Number(d.slice(8, 10))}</span>
                     <span className="text-[9px] text-text-muted">{weekdayOf(d)}</span>
                   </button>
                 </th>
@@ -170,8 +170,8 @@ export function ProductionGridView({
           </thead>
           <tbody>
             {grid.rows.map((r) => (
-              <tr key={r.name} className={cn(r.idle && "bg-white/[0.02]")}>
-                <th scope="row" style={stickyBg} className={cn(sticky, "min-w-[7.5rem] max-w-[7.5rem] border-b border-border px-2 py-1.5 text-left font-normal sm:max-w-none sm:px-3", r.idle && "text-text-muted", selectedCard === r.name && "shadow-[inset_3px_0_0_#ffd56b]")}>
+              <tr key={r.name} className={cn(r.idle && "bg-overlay/[0.02]")}>
+                <th scope="row" style={stickyBg} className={cn(sticky, "min-w-[7.5rem] max-w-[7.5rem] border-b border-border px-2 py-1.5 text-left font-normal sm:max-w-none sm:px-3", r.idle && "text-text-muted", selectedCard === r.name && "shadow-[inset_3px_0_0_var(--ng-gold-soft)]")}>
                   <button type="button" onClick={() => onCard(r.name)} aria-pressed={selectedCard === r.name} className="focus-ring block w-full text-left">
                     <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                       <span className={cn("text-xs font-medium", r.idle ? "text-text-muted" : "text-text")}>{r.name}</span>
@@ -228,7 +228,7 @@ export type DayState = { day: string; sections: DaySection[] } | "loading" | "er
 /** Нүд / өдрийн толгой дарахад: өдрийн задаргаа. Цех бүрийн бүтээгдэхүүн, тоо, брак, засвар, дор нь 1С-ийн баримтын дугаар, цаг (хамгийн доод түвшин). */
 export function DayDetailView({ day, card, state, onClose }: { day: string; card: string | null; state: DayState | undefined; onClose: () => void }) {
   return (
-    <section aria-label={`${day} задаргаа`} className="rounded-xl border border-[rgba(255,213,107,0.4)] bg-bg-surface shadow-card">
+    <section aria-label={`${day} задаргаа`} className="rounded-xl border border-[rgb(var(--ng-gold-rgb)/0.4)] bg-bg-surface shadow-card">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <h3 className="text-sm font-semibold text-text">
           <span className="ng-num">{day}</span> · {card ?? "Бүх цех"}
@@ -247,7 +247,7 @@ export function DayDetailView({ day, card, state, onClose }: { day: string; card
         <div className="divide-y divide-border">
           {state.sections.map((sec) => (
             <div key={sec.card}>
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 bg-white/[0.02] px-4 py-2 text-sm font-semibold text-text">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 bg-overlay/[0.02] px-4 py-2 text-sm font-semibold text-text">
                 {sec.card}
                 {sec.semi && <span className="rounded-full border border-border px-1.5 py-px text-[10px] font-normal text-text-muted">хагас боловсруулсан</span>}
                 {sec.unconfirmedDocs > 0 && <UnconfirmedBadge>{sec.unconfirmedDocs} баримт батлаагүй</UnconfirmedBadge>}

@@ -62,7 +62,7 @@ export function qtyLine(qs: readonly Quantity[]): string {
 /** Өдөр сонгогч: ◀ «11-р сарын 18, Лхагва» ▶, Өнөөдөр, Өчигдөр, календарь. Ирээдүй рүү шилжихгүй. */
 export function DayBar({ day, today, onDay, muted = false }: { day: string; today: string; onDay: (d: string) => void; /** өөр хугацаа (жишээ нь «Энэ сар») идэвхтэй үед «Өнөөдөр», «Өчигдөр» тодрохгүй */ muted?: boolean }) {
   const arrow = "focus-ring ng-panel inline-flex size-11 items-center justify-center rounded-xl text-text-muted hover:text-text disabled:pointer-events-none disabled:opacity-30";
-  const chip = (active: boolean) => cn("focus-ring ng-panel h-11 rounded-xl px-3.5 text-sm", active ? "border-[rgba(255,213,107,0.6)] text-[#ffd56b]" : "text-text-muted hover:text-text");
+  const chip = (active: boolean) => cn("focus-ring ng-panel h-11 rounded-xl px-3.5 text-sm", active ? "border-[rgb(var(--ng-gold-rgb)/0.6)] text-[color:var(--ng-gold-soft)]" : "text-text-muted hover:text-text");
   const yesterday = addDays(today, -1);
   return (
     <div className="flex flex-wrap items-center gap-2.5">
@@ -70,8 +70,8 @@ export function DayBar({ day, today, onDay, muted = false }: { day: string; toda
         <button type="button" aria-label="Өмнөх өдөр" onClick={() => onDay(addDays(day, -1))} className={arrow}>
           <ChevronLeft className="size-4" />
         </button>
-        <label className="ng-panel relative flex h-11 min-w-[11.5rem] cursor-pointer items-center justify-center gap-2.5 rounded-xl px-4 text-sm font-medium text-text focus-within:ring-2 focus-within:ring-[rgba(255,213,107,0.6)]">
-          <CalendarDays className="size-4 text-[#ffd56b]" aria-hidden />
+        <label className="ng-panel relative flex h-11 min-w-[11.5rem] cursor-pointer items-center justify-center gap-2.5 rounded-xl px-4 text-sm font-medium text-text focus-within:ring-2 focus-within:ring-[rgb(var(--ng-gold-rgb)/0.6)]">
+          <CalendarDays className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
           <span>{mnDate(day)}</span>
           <input
             type="date"
@@ -113,7 +113,7 @@ export function WorkshopCards({ cards, day }: { cards: DirectorCard[]; day: stri
               href={workshopHref(c.name, day)}
               className={cn(
                 "focus-ring flex h-full w-full flex-col items-start rounded-xl p-4 text-left transition-colors", has && "min-h-[8.5rem]",
-                has ? "border bg-bg-surface shadow-card hover:bg-white/[0.04]" : "border border-dashed border-text-muted/40 bg-transparent",
+                has ? "border bg-bg-surface shadow-card hover:bg-overlay/[0.04]" : "border border-dashed border-text-muted/40 bg-transparent",
                 has && "border-border"
               )}
             >
@@ -195,19 +195,19 @@ export function Bars({ items, selected, onSelect, height = 96, labelEvery = 5 }:
           <>
             <span className="flex w-full flex-1 items-end">
               {i.parts ? (
-                <span className={cn("flex w-full flex-col-reverse overflow-hidden rounded-t-[3px]", isSel && "ring-1 ring-[#ffd56b]")} style={{ height: h }}>
+                <span className={cn("flex w-full flex-col-reverse overflow-hidden rounded-t-[3px]", isSel && "ring-1 ring-[color:var(--ng-gold-soft)]")} style={{ height: h }}>
                   {i.parts.map((p, k) => (p.value > 0 ? <span key={k} className="block w-full" style={{ background: p.color, height: `${(p.value / i.value) * 100}%`, minHeight: 2 }} /> : null))}
                 </span>
               ) : (
-                <span className={cn("block w-full rounded-t-[3px]", isSel ? "bg-[#ffd56b]" : "bg-[linear-gradient(180deg,#ffd56b,#f5b523)] opacity-80")} style={{ height: h }} />
+                <span className={cn("block w-full rounded-t-[3px]", isSel ? "bg-[color:var(--ng-gold-soft)]" : "bg-[linear-gradient(180deg,var(--ng-gold-soft),#f5b523)] opacity-80")} style={{ height: h }} />
               )}
             </span>
-            <span className={cn("h-[18px] pt-1 text-[10px] leading-none", isSel ? "text-[#ffd56b]" : "text-text-muted")}>{idx % labelEvery === 0 || isSel ? i.label : ""}</span>
+            <span className={cn("h-[18px] pt-1 text-[10px] leading-none", isSel ? "text-[color:var(--ng-gold-soft)]" : "text-text-muted")}>{idx % labelEvery === 0 || isSel ? i.label : ""}</span>
           </>
         );
         const box = "flex h-full min-w-0 flex-1 flex-col";
         return onSelect ? (
-          <button key={i.key} type="button" title={i.title} aria-label={i.title} aria-pressed={isSel} onClick={() => onSelect(i.key)} className={cn(box, "focus-ring hover:bg-white/[0.05]")}>
+          <button key={i.key} type="button" title={i.title} aria-label={i.title} aria-pressed={isSel} onClick={() => onSelect(i.key)} className={cn(box, "focus-ring hover:bg-overlay/[0.05]")}>
             {bar}
           </button>
         ) : (
@@ -341,7 +341,7 @@ export function MonthProgress({ cards, month, day }: { cards: DirectorCard[]; mo
           const pctW = main ? Math.max(2, (main.qty / (maxBy.get(main.unit) || 1)) * 100) : 0;
           return (
             <li key={c.name}>
-              <Link href={workshopHref(c.name, day)} className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-3 text-left hover:bg-white/[0.03] sm:flex-nowrap">
+              <Link href={workshopHref(c.name, day)} className="focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-3 text-left hover:bg-overlay/[0.03] sm:flex-nowrap">
                 <span className="min-w-0 flex-1 sm:w-64 sm:flex-none">
                   <span className={cn("block text-sm", main ? "text-text" : "text-text-muted")}>{c.name}</span>
                   {main && (
@@ -351,8 +351,8 @@ export function MonthProgress({ cards, month, day }: { cards: DirectorCard[]; mo
                     </span>
                   )}
                 </span>
-                <span className="order-last h-2.5 min-w-0 basis-full overflow-hidden rounded-full bg-white/5 sm:order-none sm:basis-auto sm:flex-1" aria-hidden>
-                  <span className="block h-full rounded-full bg-[linear-gradient(90deg,#f5b523,#ffd56b)]" style={{ width: `${pctW}%` }} />
+                <span className="order-last h-2.5 min-w-0 basis-full overflow-hidden rounded-full bg-overlay/5 sm:order-none sm:basis-auto sm:flex-1" aria-hidden>
+                  <span className="block h-full rounded-full bg-[linear-gradient(90deg,#f5b523,var(--ng-gold-soft))]" style={{ width: `${pctW}%` }} />
                 </span>
                 <span className={cn("ng-num ml-auto shrink-0 whitespace-nowrap text-sm font-semibold sm:w-32 sm:text-right", main ? "text-text" : "font-normal text-text-muted")}>
                   {main ? `${num(main.qty)} ${shortUnit(main.unit)}` : "Мэдээ ороогүй"}
@@ -440,7 +440,7 @@ export function productTotals(series: readonly ProductSeriesPoint[], name: strin
 /** Графикийн өнгөний тайлбар ба бүтээгдэхүүн сонгох товчнууд: «Бүгд», бүтээгдэхүүн бүр (өнгөтэй), «Бусад» */
 /** `names` нь цехийн тогтмол өнгөний жагсаалт (өнгө = индекс); `present` өгвөл зөвхөн энэ графикт байгаа бүтээгдэхүүний товч гарна */
 export function ProductLegend({ names, present, hasOther, selected, onSelect }: { names: readonly string[]; present?: ReadonlySet<string>; hasOther: boolean; selected: string | null; onSelect: (name: string | null) => void }) {
-  const chip = (on: boolean) => cn("focus-ring inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 text-xs", on ? "border-[rgba(255,213,107,0.6)] text-[#ffd56b]" : "border-border text-text-muted hover:text-text");
+  const chip = (on: boolean) => cn("focus-ring inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 text-xs", on ? "border-[rgb(var(--ng-gold-rgb)/0.6)] text-[color:var(--ng-gold-soft)]" : "border-border text-text-muted hover:text-text");
   return (
     <div className="flex flex-wrap gap-1.5" role="group" aria-label="Бүтээгдэхүүн">
       <button type="button" className={chip(selected === null)} aria-pressed={selected === null} onClick={() => onSelect(null)}>

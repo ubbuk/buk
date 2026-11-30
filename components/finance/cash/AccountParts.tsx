@@ -68,9 +68,9 @@ export function AccountCardView({ card, idle = false, last }: { card: AccountCar
   const Icon = card.kind === "cash" ? Wallet : Landmark;
   return (
     <li>
-      <Link href={accountHref(card.id)} className="focus-ring flex h-full min-h-[8.5rem] w-full flex-col gap-2 rounded-xl border border-border bg-bg-surface p-4 text-left shadow-card transition-colors hover:bg-white/[0.04]">
+      <Link href={accountHref(card.id)} className="focus-ring flex h-full min-h-[8.5rem] w-full flex-col gap-2 rounded-xl border border-border bg-bg-surface p-4 text-left shadow-card transition-colors hover:bg-overlay/[0.04]">
         <span className="flex items-start gap-2.5">
-          <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-[#ffd56b]" />
+          <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-[color:var(--ng-gold-soft)]" />
           <span className="min-w-0">
             <span className={cn("block break-words text-text", card.subtitle ? "text-base font-semibold" : "text-sm font-medium")}>{card.title}</span>
             {card.subtitle && <span className="block break-words text-xs text-text-muted">{card.subtitle}</span>}
@@ -131,7 +131,7 @@ export function AccountsSection({ data, loading, error, manageHref, initiallyOpe
           {active.length === 0 && <p className="text-sm text-text-muted">Энэ сард гүйлгээтэй данс алга</p>}
           {idle.length > 0 && (
             <div className="space-y-3">
-              <button type="button" aria-expanded={idleOpen} onClick={() => setIdleOpen((v) => !v)} className="focus-ring flex min-h-11 w-full items-center gap-2 rounded-xl border border-border px-4 text-left text-sm font-medium text-text hover:bg-white/[0.03]">
+              <button type="button" aria-expanded={idleOpen} onClick={() => setIdleOpen((v) => !v)} className="focus-ring flex min-h-11 w-full items-center gap-2 rounded-xl border border-border px-4 text-left text-sm font-medium text-text hover:bg-overlay/[0.03]">
                 <ChevronRight aria-hidden className={cn("size-4 text-text-muted transition-transform", idleOpen && "rotate-90")} />
                 Хөдөлгөөнгүй данс ({idle.length})
                 <span className="ml-auto text-xs font-normal text-text-muted">энэ сард гүйлгээгүй, нийт үлдэгдэлд орсон</span>

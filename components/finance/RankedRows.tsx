@@ -35,7 +35,7 @@ function Row({ row, rank, share, onSelect }: { row: RankedRow; rank: number; sha
       }
     : {};
   return (
-    <li data-testid="ranked-row" {...click} className={cn("grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 border-t border-border/60 px-4 py-3 first:border-t-0", onSelect && "focus-ring cursor-pointer transition-colors hover:bg-white/[0.04]")}>
+    <li data-testid="ranked-row" {...click} className={cn("grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 border-t border-border/60 px-4 py-3 first:border-t-0", onSelect && "focus-ring cursor-pointer transition-colors hover:bg-overlay/[0.04]")}>
       <RankBadge n={rank} />
       <div className="min-w-0">
         <p className="font-medium text-text [overflow-wrap:anywhere]">{row.name}</p>
@@ -46,8 +46,8 @@ function Row({ row, rank, share, onSelect }: { row: RankedRow; rank: number; sha
         <p className="ng-num text-[11px] text-text-muted">{share.toFixed(1)}%</p>
       </div>
       {/* нийтийн хувь: баганын өргөн = хувь */}
-      <div className="col-span-3 h-1.5 overflow-hidden rounded-full bg-white/5" role="img" aria-label={`Нийтийн ${share.toFixed(1)}%`}>
-        <div className="h-full min-w-[2px] rounded-full bg-[linear-gradient(90deg,#f5b523,#ffd56b)]" style={{ width: `${Math.max(0, Math.min(100, share))}%` }} />
+      <div className="col-span-3 h-1.5 overflow-hidden rounded-full bg-overlay/5" role="img" aria-label={`Нийтийн ${share.toFixed(1)}%`}>
+        <div className="h-full min-w-[2px] rounded-full bg-[linear-gradient(90deg,#f5b523,var(--ng-gold-soft))]" style={{ width: `${Math.max(0, Math.min(100, share))}%` }} />
       </div>
     </li>
   );

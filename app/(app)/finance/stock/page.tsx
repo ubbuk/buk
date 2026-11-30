@@ -222,7 +222,7 @@ export default function StockPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Boxes className="size-4 text-[#ffd56b]" />
+                <Boxes className="size-4 text-[color:var(--ng-gold-soft)]" />
                 Бараа материалын үлдэгдэл
               </CardTitle>
               <div className="flex flex-wrap items-center gap-3">
@@ -258,7 +258,7 @@ export default function StockPage() {
             key={ym}
             url={`/api/dashboard/documents?from=${monthRange(ym).from}&to=${monthRange(ym).to}&kinds=${MOVEMENT_KINDS.join(",")}`}
             title="Хөдөлгөөн: орлого, зарлага, шилжүүлэг"
-            icon={<ArrowLeftRight className="size-4 text-[#ffd56b]" />}
+            icon={<ArrowLeftRight className="size-4 text-[color:var(--ng-gold-soft)]" />}
             warehouseCode={f.wh && f.wh !== OFF_WAREHOUSE_KEY ? f.wh : undefined}
             emptyDescription="Энэ сард (сонгосон агуулахад) агуулахын баримт олдсонгүй."
           />

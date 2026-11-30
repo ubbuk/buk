@@ -139,7 +139,7 @@ export default function UsagePage() {
           {focus && (
             <div id="usage-documents" className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-sm">
-                <FileText className="size-4 text-[#ffd56b]" aria-hidden />
+                <FileText className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
                 <span className="font-medium text-text">{focus.label}</span>
                 <span className="text-text-muted">· олголтын баримтууд ({focusedDocs.length})</span>
                 <button type="button" onClick={() => setFocus(null)} className="focus-ring min-h-9 rounded-lg px-2 text-xs text-text-muted hover:text-text">
@@ -150,7 +150,7 @@ export default function UsagePage() {
                 <ul className="divide-y divide-border">
                   {focusedDocs.map((d) => (
                     <li key={d.id}>
-                      <button type="button" onClick={() => openDoc("ТребованиеНакладная", d.id)} className="focus-ring flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left hover:bg-white/[0.03]" title="Баримтыг нээх">
+                      <button type="button" onClick={() => openDoc("ТребованиеНакладная", d.id)} className="focus-ring flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left hover:bg-overlay/[0.03]" title="Баримтыг нээх">
                         <span className="ng-num w-14 shrink-0 text-xs text-text-muted">{d.date.slice(5, 10)}</span>
                         <span className="ng-num w-24 shrink-0 text-xs text-text-muted">№ {d.number}</span>
                         <span className="min-w-0 flex-1 truncate text-sm text-text">{d.warehouse}</span>

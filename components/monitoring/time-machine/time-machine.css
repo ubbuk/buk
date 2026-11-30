@@ -446,3 +446,15 @@
 .tm-facts .col-span-2 {
   grid-column: span 2;
 }
+
+/* Light theme (no .dark on <html>): white instrument cards, pale stage. */
+html:not(.dark) .tm-card { background: #ffffff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 18px -12px rgb(15 23 42 / 0.18); }
+html:not(.dark) .tm-stage { background: #eef2f7; }
+html:not(.dark) .tm-lever { background: #ffffff; box-shadow: 0 3px 0 #cbd5e1, 0 6px 10px rgb(15 23 42 / 0.12); }
+html:not(.dark) .tm-lever[aria-pressed="true"] { background: linear-gradient(180deg, #fbbf24, #d97706); box-shadow: 0 1px 0 #92400e; }
+html:not(.dark) .tm-readout { background: rgb(255 255 255 / 0.95); }
+html:not(.dark) .tm-zoom { background: rgb(255 255 255 / 0.92); }
+html:not(.dark) .tm-led-dot { background: #94a3b8; }
+html:not(.dark) .tm-op,
+html:not(.dark) .tm-btn { background: #f1f5f9; }
+html:not(.dark) .tm-btn--primary { background: linear-gradient(180deg, #fbbf24, #d97706); }

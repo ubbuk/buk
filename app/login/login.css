@@ -139,3 +139,15 @@
   width: 18px;
   height: 18px;
 }
+
+/* Light theme (no .dark on <html>): same card on a pale background. */
+html:not(.dark) .lg-root { background: #eef2f7; color: #0f172a; }
+html:not(.dark) .lg-card { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1); }
+html:not(.dark) .lg-card-title { color: #0f172a; }
+html:not(.dark) .lg-card-sub { color: #475569; }
+html:not(.dark) .lg-icon, html:not(.dark) .lg-eye { color: #64748b; }
+html:not(.dark) .lg-eye:hover { color: #0f172a; }
+html:not(.dark) .lg-input { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+html:not(.dark) .lg-input::placeholder { color: #64748b; }
+html:not(.dark) .lg-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+html:not(.dark) .lg-error { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }

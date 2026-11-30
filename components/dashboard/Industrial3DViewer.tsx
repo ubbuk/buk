@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, OrbitControls, useGLTF } from "@react-three/drei";
 import { AlertTriangle, Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import * as THREE from "three";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { ForkliftPoster, ViewerFrame, ViewerLabel } from "./ForkliftPreview";
 
 // Optimized build of assets-src/models/forklift.source.glb (81 meshes -> 5 draw
@@ -84,25 +85,25 @@ function FirstFrame({ onReady }: { onReady: () => void }) {
   return null;
 }
 
-function Stage({ groundY, radius }: { groundY: number; radius: number }) {
+function Stage({ groundY, radius, light }: { groundY: number; radius: number; light: boolean }) {
   const r = radius * 1.35;
   const h = Math.max(0.12, radius * 0.12);
   return (
     <group position={[0, groundY, 0]}>
       <mesh position={[0, -h / 2 - 0.002, 0]} receiveShadow>
         <cylinderGeometry args={[r, r * 1.04, h, 72]} />
-        <meshStandardMaterial color="#1B2A36" roughness={0.35} metalness={0.6} />
+        <meshStandardMaterial color={light ? "#CBD5E1" : "#1B2A36"} roughness={0.35} metalness={light ? 0.1 : 0.6} />
       </mesh>
       <mesh position={[0, 0.001, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[r * 0.97, r, 96]} />
-        <meshBasicMaterial color="#22D3EE" toneMapped={false} />
+        <meshBasicMaterial color={light ? "#0E7490" : "#22D3EE"} toneMapped={false} />
       </mesh>
       <mesh position={[0, 0.0005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[r * 0.97, 72]} />
-        <meshStandardMaterial color="#223545" roughness={0.45} metalness={0.4} />
+        <meshStandardMaterial color={light ? "#F1F5F9" : "#223545"} roughness={0.45} metalness={light ? 0.05 : 0.4} />
       </mesh>
-      <spotLight position={[-r * 2.2, r * 1.6, r * 0.6]} angle={0.5} penumbra={0.8} intensity={260} decay={2} color="#9BE9F7" />
-      <spotLight position={[r * 2.2, r * 1.6, r * 0.6]} angle={0.5} penumbra={0.8} intensity={260} decay={2} color="#FFD79A" />
+      <spotLight position={[-r * 2.2, r * 1.6, r * 0.6]} angle={0.5} penumbra={0.8} intensity={light ? 70 : 260} decay={2} color="#9BE9F7" />
+      <spotLight position={[r * 2.2, r * 1.6, r * 0.6]} angle={0.5} penumbra={0.8} intensity={light ? 70 : 260} decay={2} color="#FFD79A" />
     </group>
   );
 }
@@ -161,6 +162,7 @@ function LoadingState() {
 }
 
 export default function Industrial3DViewer({ className = "" }: { className?: string }) {
+  const light = useTheme().theme === "light";
   const [webglOk, setWebglOk] = useState<boolean | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const [{ groundY, radius }, setMeasure] = useState({ groundY: -1, radius: 2 });
@@ -205,7 +207,7 @@ export default function Industrial3DViewer({ className = "" }: { className?: str
 
   return (
     <ViewerFrame containerRef={containerRef} className={className}>
-      {webglOk !== false && <ForkliftPoster />}
+      {webglOk !== false && !light && <ForkliftPoster />}
       {webglOk === null && <LoadingState />}
 
       {webglOk === false && <ViewerFallback reason="3D харагдац энэ төхөөрөмж дээр дэмжигдэхгүй байна" />}
@@ -219,18 +221,18 @@ export default function Industrial3DViewer({ className = "" }: { className?: str
               dpr={[1, 1.5]}
               camera={{ position: [3.2, 1.6, 3.6], fov: 38 }}
               gl={{ antialias: true, alpha: false }}
-              onCreated={({ gl }) => gl.setClearColor("#0B1118", 1)}
             >
+              <color attach="background" args={[light ? "#EEF2F7" : "#0B1118"]} />
               <Lighting />
               <Suspense fallback={null}>
                 <Model controlsRef={controlsRef} onMeasure={setMeasure} />
-                <Stage groundY={groundY} radius={radius} />
+                <Stage groundY={groundY} radius={radius} light={light} />
                 {/* The model is static: bake the contact shadow once per measurement instead of every frame. */}
                 <ContactShadows
-                  key={`${groundY}:${radius}`}
+                  key={`${groundY}:${radius}:${light}`}
                   frames={1}
                   position={[0, groundY + 0.003, 0]}
-                  opacity={0.5}
+                  opacity={light ? 0.25 : 0.5}
                   scale={radius * 2.6}
                   blur={2.2}
                   far={3}

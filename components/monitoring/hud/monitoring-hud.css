@@ -721,3 +721,39 @@
     transform: none;
   }
 }
+
+/* ---- Light theme (no .dark on <html>): white cards on a pale page, same layout. The 3D scene and its labels follow. ---- */
+html:not(.dark) .mh-root {
+  --color-bg: 244 246 249;
+  --color-bg-surface: 255 255 255;
+  --color-bg-elevated: 241 245 249;
+  --color-border: 214 221 230;
+  --color-accent: 180 83 9;
+  --color-accent-hover: 217 119 6;
+  --color-success: 21 128 61;
+  --color-warning: 194 65 12;
+  --color-danger: 220 38 38;
+  --color-text: 15 23 42;
+  --color-text-muted: 71 85 105;
+  color-scheme: light;
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 0%, rgb(var(--color-accent) / 0.05), transparent 70%),
+    linear-gradient(180deg, #f8fafc, #eef2f7);
+}
+html:not(.dark) .mh-card { background: #ffffff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 18px -12px rgb(15 23 42 / 0.18); }
+html:not(.dark) .mh-card::before { background: linear-gradient(90deg, transparent, rgb(var(--color-accent) / 0.45), transparent); }
+html:not(.dark) .mh-kpi { background: #ffffff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 6px 14px -10px rgb(15 23 42 / 0.18); }
+html:not(.dark) .mh-kpi:hover { box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 20px -10px rgb(15 23 42 / 0.25); }
+html:not(.dark) .mh-kpi-icon,
+html:not(.dark) .mh-kpi-icon[data-tone="red"] { background: #f1f5f9; box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.06); }
+html:not(.dark) .mh-day { background: #f8fafc; }
+html:not(.dark) .mh-scene { background: #eef2f7; }
+html:not(.dark) .mh-zoom { background: rgb(255 255 255 / 0.92); }
+html:not(.dark) .mh-plabel { background: rgb(255 255 255 / 0.95); box-shadow: 0 4px 12px rgb(15 23 42 / 0.15); }
+html:not(.dark) .mh-detail { background: rgb(255 255 255 / 0.97); box-shadow: 0 10px 28px rgb(15 23 42 / 0.18); }
+html:not(.dark) .mh-deptrow:hover { background: rgb(15 23 42 / 0.04); }
+html:not(.dark) .mh-seg-cell { background: #e2e8f0; box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.15); }
+html:not(.dark) .mh-track { background: #e2e8f0; box-shadow: inset 0 1px 3px rgb(15 23 42 / 0.15); }
+html:not(.dark) .mh-key { background: #ffffff; box-shadow: 0 3px 0 #cbd5e1, 0 5px 8px rgb(15 23 42 / 0.1); }
+html:not(.dark) .mh-key[aria-pressed="true"] { background: linear-gradient(180deg, #d97706, #b45309); box-shadow: 0 1px 0 #92400e; }
+html:not(.dark) .mh-ev-dot { box-shadow: 0 0 0 3px #ffffff; }

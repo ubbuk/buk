@@ -1,6 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { Environment, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -240,6 +241,7 @@ export interface BackupVaultSceneProps {
 }
 
 export default function BackupVaultScene({ lit, frameloop, reduced, busy = false }: BackupVaultSceneProps) {
+  const bg = useTheme().theme === "light" ? "#eef2f7" : "#0e1013";
   return (
     <Canvas
       className="tm-canvas"
@@ -249,8 +251,8 @@ export default function BackupVaultScene({ lit, frameloop, reduced, busy = false
       gl={{ antialias: true, powerPreference: "high-performance" }}
       aria-hidden
     >
-      <color attach="background" args={["#0e1013"]} />
-      <fog attach="fog" args={["#14171b", 22, 60]} />
+      <color attach="background" args={[bg]} />
+      <fog attach="fog" args={[bg, 22, 60]} />
       <ambientLight intensity={0.7} />
       <hemisphereLight args={["#d5dde8", "#23262c", 0.65]} />
       <directionalLight position={[-5, 8, 9]} intensity={3.0} color="#ffe8c8" />

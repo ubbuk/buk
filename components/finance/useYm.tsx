@@ -48,8 +48,8 @@ export function YmPicker({ withView = false }: { withView?: boolean }) {
   const { ym, current, view, setYm, setView } = useYm();
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <label className="ng-panel focus-within:ring-2 focus-within:ring-[rgba(255,213,107,0.6)] relative flex h-10 cursor-pointer items-center gap-2.5 rounded-xl pl-3.5 pr-3 text-sm text-text">
-        <CalendarDays className="size-4 text-[#ffd56b]" />
+      <label className="ng-panel focus-within:ring-2 focus-within:ring-[rgb(var(--ng-gold-rgb)/0.6)] relative flex h-10 cursor-pointer items-center gap-2.5 rounded-xl pl-3.5 pr-3 text-sm text-text">
+        <CalendarDays className="size-4 text-[color:var(--ng-gold-soft)]" />
         <span className="ng-num">{view === "year" ? `${ym.slice(0, 4)} он` : MN_MONTH(ym)}</span>
         <ChevronDown className="size-3.5 text-text-muted" />
         {/* Жинхэнэ нь браузерийн сар сонгогч: харагдахгүйгээр давхарласан */}
@@ -71,7 +71,7 @@ export function YmPicker({ withView = false }: { withView?: boolean }) {
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={cn("focus-ring h-8 rounded-lg px-3 transition-colors", view === v ? "bg-[rgba(245,181,35,0.16)] text-[#ffd56b] shadow-[0_0_0_1px_rgba(255,213,107,0.5)_inset]" : "text-text-muted hover:text-text")}
+              className={cn("focus-ring h-8 rounded-lg px-3 transition-colors", view === v ? "bg-[rgb(var(--ng-gold2-rgb)/0.16)] text-[color:var(--ng-gold-soft)] shadow-[0_0_0_1px_rgb(var(--ng-gold-rgb)/0.5)_inset]" : "text-text-muted hover:text-text")}
             >
               {v === "month" ? "Сар" : "Бүтэн жил"}
             </button>

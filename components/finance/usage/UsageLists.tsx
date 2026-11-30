@@ -56,11 +56,11 @@ export function UsageLists({
   const maxAmount = Math.max(1, ...(mode === "depts" ? depts : mode === "materials" ? mats : whs).map((r) => r.amount));
 
   const bar = (amount: number) => (
-    <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/5">
+    <span className="mt-1 block h-1 overflow-hidden rounded-full bg-overlay/5">
       <span className="block h-full rounded-full bg-[rgb(var(--color-accent))]" style={{ width: `${Math.max(2, (amount / maxAmount) * 100)}%` }} />
     </span>
   );
-  const rowClass = "focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-white/[0.03] sm:flex-nowrap";
+  const rowClass = "focus-ring flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-overlay/[0.03] sm:flex-nowrap";
 
   return (
     <div>
@@ -126,7 +126,7 @@ export function UsageLists({
                           <Amount value={m.amount} className="w-24 shrink-0 text-right max-sm:ml-auto max-sm:w-auto" />
                         </div>
                       ))}
-                      <button type="button" onClick={() => onFocus({ kind: "dept", key: d.name, label: d.name })} className="focus-ring mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[#ffd56b] hover:underline">
+                      <button type="button" onClick={() => onFocus({ kind: "dept", key: d.name, label: d.name })} className="focus-ring mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[color:var(--ng-gold-soft)] hover:underline">
                         <FileText className="size-3.5" /> Олголтын баримтуудыг харах
                       </button>
                     </div>
@@ -186,7 +186,7 @@ export function UsageLists({
         </ul>
       )}
 
-      <dl className="border-t border-border bg-white/[0.02] px-4 py-3 text-sm">
+      <dl className="border-t border-border bg-overlay/[0.02] px-4 py-3 text-sm">
         <div className="flex items-center justify-between gap-3 font-semibold text-text">
           <dt>Нийт зарцуулалт</dt>
           <dd>
@@ -195,7 +195,7 @@ export function UsageLists({
         </div>
       </dl>
       {count > shown && (
-        <button type="button" onClick={() => setShown((s) => s + PAGE * 2)} className="focus-ring min-h-11 w-full border-t border-border px-4 text-left text-xs text-[#ffd56b] hover:underline">
+        <button type="button" onClick={() => setShown((s) => s + PAGE * 2)} className="focus-ring min-h-11 w-full border-t border-border px-4 text-left text-xs text-[color:var(--ng-gold-soft)] hover:underline">
           Цааш харуулах ({count - shown})
         </button>
       )}

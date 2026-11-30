@@ -36,7 +36,7 @@ export function ViewerLabel() {
   );
 }
 
-// Static snapshot of the model (same camera/lighting as the live scene).
+// Static snapshot of the model (same camera/lighting as the live scene). It was shot on a dark stage, so light mode hides it.
 export function ForkliftPoster({ className = "" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- fixed-size decorative poster, not worth the optimizer round-trip
@@ -47,7 +47,7 @@ export function ForkliftPoster({ className = "" }: { className?: string }) {
       draggable={false}
       decoding="async"
       loading="lazy"
-      className={`pointer-events-none absolute inset-0 size-full select-none object-cover ${className}`}
+      className={`pointer-events-none absolute inset-0 hidden size-full select-none object-cover dark:block ${className}`}
     />
   );
 }

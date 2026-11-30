@@ -66,7 +66,7 @@ export function FinanceShell({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[rgba(255,213,107,0.5)] bg-[linear-gradient(160deg,rgba(245,181,35,0.22),rgba(245,181,35,0.04))] text-[#ffd56b] shadow-[0_0_24px_-6px_rgba(245,181,35,0.7)]">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[rgb(var(--ng-gold-rgb)/0.5)] bg-[linear-gradient(160deg,rgb(var(--ng-gold2-rgb)/0.22),rgb(var(--ng-gold2-rgb)/0.04))] text-[color:var(--ng-gold-soft)] shadow-[0_0_24px_-6px_rgb(var(--ng-gold2-rgb)/0.7)]">
             <Icon className="size-6" />
           </div>
           <div className="min-w-0">

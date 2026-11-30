@@ -63,7 +63,7 @@ export function CategoryPanel({
                   <Amount value={c.total} className="shrink-0 text-sm font-semibold text-text" />
                 </div>
                 <div className="mt-0.5 flex items-center gap-2 pl-6">
-                  <span className="block h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/5">
+                  <span className="block h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-overlay/5">
                     <span className={cn("block h-full rounded-full", bar)} style={{ width: `${Math.max(2, c.share * 100)}%` }} />
                   </span>
                   <span className="w-10 shrink-0 text-right text-xs text-text-muted">{(c.share * 100).toFixed(c.share < 0.1 ? 1 : 0)}%</span>
@@ -77,7 +77,7 @@ export function CategoryPanel({
                       key={p.name}
                       type="button"
                       onClick={() => onPickParty(c, p.name)}
-                      className="focus-ring flex min-h-8 w-full items-center justify-between gap-3 rounded-md px-2 text-left text-xs text-text-muted hover:bg-white/5 hover:text-text"
+                      className="focus-ring flex min-h-8 w-full items-center justify-between gap-3 rounded-md px-2 text-left text-xs text-text-muted hover:bg-overlay/5 hover:text-text"
                       title="Энэ харилцагчийн гүйлгээг харах"
                     >
                       <span className="truncate">{p.name}</span>
@@ -91,7 +91,7 @@ export function CategoryPanel({
                       … бусад {c.moreParties.count} харилцагч · <Amount value={c.moreParties.total} className="text-[11px]" />
                     </p>
                   )}
-                  <button type="button" onClick={() => onPickCategory(c)} className="focus-ring mt-1 min-h-8 rounded-md px-2 text-xs text-[#ffd56b] hover:underline">
+                  <button type="button" onClick={() => onPickCategory(c)} className="focus-ring mt-1 min-h-8 rounded-md px-2 text-xs text-[color:var(--ng-gold-soft)] hover:underline">
                     Бүх гүйлгээг харах ({c.count})
                   </button>
                   {c.id === "other" && otherHint}

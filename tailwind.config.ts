@@ -31,6 +31,8 @@ const config: Config = {
         success: "rgb(var(--color-success) / <alpha-value>)",
         warning: "rgb(var(--color-warning) / <alpha-value>)",
         danger: "rgb(var(--color-danger) / <alpha-value>)",
+        // white-on-dark tint in dark mode, slate-on-light tint in light mode (hover / track / zebra overlays)
+        overlay: "rgb(var(--color-overlay) / <alpha-value>)",
         text: {
           DEFAULT: "rgb(var(--color-text) / <alpha-value>)",
           muted: "rgb(var(--color-text-muted) / <alpha-value>)",

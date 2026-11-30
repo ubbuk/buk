@@ -60,7 +60,7 @@ function ProductionPage() {
           type="button"
           aria-expanded={moreOpen}
           onClick={() => setMoreOpen((v) => !v)}
-          className="focus-ring flex min-h-14 w-full items-center gap-2 px-5 py-3 text-left text-sm font-semibold text-text hover:bg-white/[0.03]"
+          className="focus-ring flex min-h-14 w-full items-center gap-2 px-5 py-3 text-left text-sm font-semibold text-text hover:bg-overlay/[0.03]"
         >
           <ChevronRight aria-hidden className={cn("size-4 text-text-muted transition-transform", moreOpen && "rotate-90")} />
           Дэлгэрэнгүй (нягтлангийн хүснэгт) →

@@ -815,10 +815,10 @@ export function MaterialRequestForm() {
           </datalist>
         </div>
         <div className="flex justify-end px-4 pb-2 pt-3 sm:px-5">
-          <HudPanel tone="amber" className="max-w-full" chamfer={10} innerClassName="flex items-center gap-4 px-4 py-2 !bg-[linear-gradient(160deg,rgba(78,50,5,0.85),rgba(26,17,5,0.95))]">
+          <HudPanel tone="amber" className="max-w-full" chamfer={10} innerClassName="flex items-center gap-4 px-4 py-2 !bg-[linear-gradient(160deg,#fff7e6,#fffbf2)] dark:!bg-[linear-gradient(160deg,rgba(78,50,5,0.85),rgba(26,17,5,0.95))]">
             <span className="text-sm font-medium text-text-muted">Нийт дүн</span>
             <span
-              className={`text-xl font-bold tabular-nums ${total === null ? "text-accent" : "text-text"} [text-shadow:0_0_14px_rgba(255,170,0,0.55)]`}
+              className={`text-xl font-bold tabular-nums ${total === null ? "text-accent" : "text-text"} dark:[text-shadow:0_0_14px_rgba(255,170,0,0.55)]`}
             >
               {formatCurrency(total)}
             </span>
@@ -847,7 +847,7 @@ export function MaterialRequestForm() {
         />
       </section>
 
-      <HudPanel chamfer={18} className="sticky bottom-20 z-30 md:bottom-3 [@media(max-height:500px)]:static" innerClassName="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5 !bg-[linear-gradient(160deg,rgba(14,38,54,0.98),rgba(6,18,28,0.99))]">
+      <HudPanel chamfer={18} className="sticky bottom-20 z-30 md:bottom-3 [@media(max-height:500px)]:static" innerClassName="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5 !bg-[linear-gradient(160deg,#ffffff,#f4f7fb)] dark:!bg-[linear-gradient(160deg,rgba(14,38,54,0.98),rgba(6,18,28,0.99))]">
         <div className="flex items-center gap-2 text-sm text-text-muted max-sm:hidden">
           <Info className="size-4 shrink-0 text-tech" />
           Илгээхийн өмнө бүх мөрийг шалгана уу. Илгээсний дараа цехийн дарга баталгаажуулна.

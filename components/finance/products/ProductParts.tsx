@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 
 export { shortUnit };
 
-const COLOR_PRODUCED = "#f5b523";
-const COLOR_SOLD = "#60a5fa";
+const COLOR_PRODUCED = "var(--ng-gold)";
+const COLOR_SOLD = "var(--ng-sold)";
 
 export type PeriodKey = "this" | "last" | "year" | "month" | "custom";
 
@@ -52,9 +52,9 @@ export function ProductSearchBox({ value, onSearch, instant = true, autoFocus = 
         last.current = text;
         onSearch(text.trim());
       }}
-      className="ng-panel flex min-h-14 items-center gap-3 rounded-2xl px-4 focus-within:ring-2 focus-within:ring-[rgba(255,213,107,0.6)]"
+      className="ng-panel flex min-h-14 items-center gap-3 rounded-2xl px-4 focus-within:ring-2 focus-within:ring-[rgb(var(--ng-gold-rgb)/0.6)]"
     >
-      <Search className="size-5 shrink-0 text-[#ffd56b]" aria-hidden />
+      <Search className="size-5 shrink-0 text-[color:var(--ng-gold-soft)]" aria-hidden />
       <input
         type="search"
         value={text}
@@ -76,7 +76,7 @@ export function ProductSearchBox({ value, onSearch, instant = true, autoFocus = 
 
 /** Хугацаа: Энэ сар / Өнгөрсөн сар / Энэ жил / сар сонгох */
 export function PeriodBar({ active, month, today, onPreset, onMonth }: { active: PeriodKey; month: string; today: string; onPreset: (k: "this" | "last" | "year") => void; onMonth: (ym: string) => void }) {
-  const chip = (on: boolean) => cn("focus-ring ng-panel h-11 shrink-0 whitespace-nowrap rounded-xl px-3.5 text-sm", on ? "border-[rgba(255,213,107,0.6)] text-[#ffd56b]" : "text-text-muted hover:text-text");
+  const chip = (on: boolean) => cn("focus-ring ng-panel h-11 shrink-0 whitespace-nowrap rounded-xl px-3.5 text-sm", on ? "border-[rgb(var(--ng-gold-rgb)/0.6)] text-[color:var(--ng-gold-soft)]" : "text-text-muted hover:text-text");
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Хугацаа">
       <button type="button" className={chip(active === "this")} aria-pressed={active === "this"} onClick={() => onPreset("this")}>
@@ -88,8 +88,8 @@ export function PeriodBar({ active, month, today, onPreset, onMonth }: { active:
       <button type="button" className={chip(active === "year")} aria-pressed={active === "year"} onClick={() => onPreset("year")}>
         Энэ жил
       </button>
-      <label className={cn(chip(active === "month"), "relative inline-flex cursor-pointer items-center gap-2 focus-within:ring-2 focus-within:ring-[rgba(255,213,107,0.6)]")}>
-        <CalendarDays className="size-4 text-[#ffd56b]" aria-hidden />
+      <label className={cn(chip(active === "month"), "relative inline-flex cursor-pointer items-center gap-2 focus-within:ring-2 focus-within:ring-[rgb(var(--ng-gold-rgb)/0.6)]")}>
+        <CalendarDays className="size-4 text-[color:var(--ng-gold-soft)]" aria-hidden />
         <span>{active === "month" ? `${month.slice(0, 4)} · ${Number(month.slice(5, 7))}-р сар` : "Сар сонгох"}</span>
         <input
           type="month"
@@ -136,7 +136,7 @@ export function ProductCardView({ card, period, open, onToggle, children }: { ca
   const stores = card.warehouses.map((w) => `${w.name} ${num(w.qty)}`).join(", ");
   return (
     <li className="overflow-hidden rounded-xl border border-border bg-bg-surface shadow-card">
-      <button type="button" aria-expanded={open} onClick={onToggle} className="focus-ring flex w-full flex-col gap-3 p-4 text-left hover:bg-white/[0.03]">
+      <button type="button" aria-expanded={open} onClick={onToggle} className="focus-ring flex w-full flex-col gap-3 p-4 text-left hover:bg-overlay/[0.03]">
         <span className="flex items-start justify-between gap-3">
           <span className="min-w-0 text-sm font-medium text-text">
             {card.name}
@@ -176,7 +176,7 @@ export function TopList({ title, items, kind, onPick }: { title: string; items: 
         <ol className="divide-y divide-border">
           {items.map((c, i) => (
             <li key={c.id}>
-              <button type="button" onClick={() => onPick(c)} className="focus-ring flex min-h-12 w-full items-baseline gap-3 px-4 py-2.5 text-left hover:bg-white/[0.04]">
+              <button type="button" onClick={() => onPick(c)} className="focus-ring flex min-h-12 w-full items-baseline gap-3 px-4 py-2.5 text-left hover:bg-overlay/[0.04]">
                 <span className="w-5 shrink-0 text-xs text-text-muted">{i + 1}</span>
                 <span className="min-w-0 flex-1 text-sm text-text">{c.name}</span>
                 <span className="ng-num shrink-0 text-base font-semibold" style={{ color: kind === "produced" ? COLOR_PRODUCED : COLOR_SOLD }}>
@@ -200,7 +200,7 @@ export type SoldSort = "amount" | "qty";
  */
 export function SoldTopList({ title, byAmount, byQty, sort, onSort, onPick }: { title: string; byAmount: ProductCard[]; byQty: ProductCard[]; sort: SoldSort; onSort: (s: SoldSort) => void; onPick: (c: ProductCard) => void }) {
   const items = sort === "amount" ? byAmount : byQty;
-  const tab = (on: boolean) => cn("focus-ring min-h-9 rounded-lg border px-3 text-xs", on ? "border-[rgba(255,213,107,0.6)] text-[#ffd56b]" : "border-border text-text-muted hover:text-text");
+  const tab = (on: boolean) => cn("focus-ring min-h-9 rounded-lg border px-3 text-xs", on ? "border-[rgb(var(--ng-gold-rgb)/0.6)] text-[color:var(--ng-gold-soft)]" : "border-border text-text-muted hover:text-text");
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-bg-surface shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
@@ -223,7 +223,7 @@ export function SoldTopList({ title, byAmount, byQty, sort, onSort, onPick }: { 
             const qty = `${num(c.sold ?? 0)} ${shortUnit(c.unit)}`;
             return (
               <li key={c.id}>
-                <button type="button" onClick={() => onPick(c)} className="focus-ring flex min-h-12 w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-white/[0.04]">
+                <button type="button" onClick={() => onPick(c)} className="focus-ring flex min-h-12 w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-overlay/[0.04]">
                   <span className="w-5 shrink-0 pt-0.5 text-xs text-text-muted">{i + 1}</span>
                   <span className="min-w-0 flex-1 text-sm text-text">
                     {c.name}
@@ -264,13 +264,13 @@ function PairBars({ months, showSales, selected, onSelect }: { months: ProductDe
           title={`${m.month.slice(0, 4)} оны ${Number(m.month.slice(5, 7))}-р сар: үйлдвэрлэсэн ${num(m.produced)}${showSales ? `, зарсан ${num(m.sold ?? 0)}` : ""}`}
           aria-label={`${Number(m.month.slice(5, 7))}-р сар`}
           aria-pressed={selected === m.month}
-          className={cn("focus-ring flex h-full min-w-0 flex-1 flex-col hover:bg-white/[0.05]", selected === m.month && "bg-white/[0.06]")}
+          className={cn("focus-ring flex h-full min-w-0 flex-1 flex-col hover:bg-overlay/[0.05]", selected === m.month && "bg-overlay/[0.06]")}
         >
           <span className="flex w-full flex-1 items-end justify-center gap-[2px]">
             <span className="block w-1/2 rounded-t-[3px]" style={{ height: h(m.produced), background: COLOR_PRODUCED }} />
             {showSales && <span className="block w-1/2 rounded-t-[3px]" style={{ height: h(m.sold ?? 0), background: COLOR_SOLD }} />}
           </span>
-          <span className={cn("h-5 pt-1 text-[10px] leading-none", selected === m.month ? "text-[#ffd56b]" : "text-text-muted")}>{Number(m.month.slice(5, 7))}</span>
+          <span className={cn("h-5 pt-1 text-[10px] leading-none", selected === m.month ? "text-[color:var(--ng-gold-soft)]" : "text-text-muted")}>{Number(m.month.slice(5, 7))}</span>
         </button>
       ))}
     </div>
@@ -330,8 +330,8 @@ export function ProductDetailView({ detail, from, to, today, showSales, onMonth 
             {rows.map((d) => {
               const open = picked === d.date;
               return (
-                <li key={d.date} className={cn(open && "bg-white/[0.05]")}>
-                  <button type="button" aria-expanded={open} onClick={() => setPicked(open ? null : d.date)} className="focus-ring flex min-h-12 w-full flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-3 py-2 text-left text-sm hover:bg-white/[0.04]">
+                <li key={d.date} className={cn(open && "bg-overlay/[0.05]")}>
+                  <button type="button" aria-expanded={open} onClick={() => setPicked(open ? null : d.date)} className="focus-ring flex min-h-12 w-full flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-3 py-2 text-left text-sm hover:bg-overlay/[0.04]">
                     <span className="text-text">{mnDate(d.date)}</span>
                     <span className="ng-num text-text-muted">
                       {d.produced !== 0 && <span style={{ color: COLOR_PRODUCED }}>үйлдвэрлэсэн {num(d.produced)} {unit}</span>}
@@ -361,7 +361,7 @@ export function ProductDetailView({ detail, from, to, today, showSales, onMonth 
           <ul className="divide-y divide-border">
             {[...detail.months].reverse().map((m) => (
               <li key={m.month}>
-                <button type="button" onClick={() => onMonth(m.month)} className={cn("focus-ring grid min-h-11 w-full items-baseline gap-x-2 px-3 py-2 text-left hover:bg-white/[0.04]", showSales ? "grid-cols-[3.2rem_1fr_1fr_1fr]" : "grid-cols-[3.2rem_1fr]", monthSelected === m.month && "bg-white/[0.06]")}>
+                <button type="button" onClick={() => onMonth(m.month)} className={cn("focus-ring grid min-h-11 w-full items-baseline gap-x-2 px-3 py-2 text-left hover:bg-overlay/[0.04]", showSales ? "grid-cols-[3.2rem_1fr_1fr_1fr]" : "grid-cols-[3.2rem_1fr]", monthSelected === m.month && "bg-overlay/[0.06]")}>
                   <span className="text-text-muted">{m.month.slice(2, 4)}/{m.month.slice(5)}</span>
                   <span className="ng-num text-right text-text">{num(m.produced)}</span>
                   {showSales && <span className="ng-num text-right text-text">{num(m.sold ?? 0)}</span>}
