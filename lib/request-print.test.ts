@@ -44,7 +44,7 @@ async function build(rows: number, decided: number, opts: { attachments?: string
       submittedAt: new Date(),
       items: { create: Array.from({ length: rows }, (_, i) => ({ lineNo: i + 1, manualMaterialName: `Мат ${i + 1}`, unit: "ш", requestedQuantity: 10, unitPrice: price, totalPrice: price === null ? null : 10 * price })) },
       approvalSteps: { create: STEPS.map((type, i) => ({ type, sequence: i + 1, status: i < decided ? ("APPROVED" as const) : ("PENDING" as const), decidedById: i < decided ? ids.head : null, decidedAt: i < decided ? new Date() : null, assignedUserId: i < decided ? ids.head : null })) },
-      attachments: opts.attachments ? { create: opts.attachments.map((fileName) => ({ fileName, storageKey: `${n}/${fileName}`, mimeType: "image/jpeg", sizeBytes: 1, uploadedById: ids.emp })) } : undefined,
+      attachments: opts.attachments ? { create: opts.attachments.map((fileName) => ({ fileName, storageKey: `${n}/${fileName}`, mimeType: fileName.endsWith(".pdf") ? "application/pdf" : "image/jpeg", sizeBytes: 1, uploadedById: ids.emp })) } : undefined,
     },
     include: { items: true, approvalSteps: true },
   });
@@ -59,6 +59,9 @@ describe("the data of the printed sheet", () => {
     const r = await build(1, 6);
     const sheet = (await loadRequestPrint(r.id, ADMIN))!;
     expect(sheet.steps).toHaveLength(8);
+    expect(sheet.steps.filter((s) => s.kind === "approved")).toHaveLength(6);
+    expect(sheet.steps.filter((s) => s.kind === "waiting")).toHaveLength(2);
+    expect(sheet.statusTone).toBe("accent"); // the status pill colour comes from the same tone as on screen
     const decidedSteps = sheet.steps.filter((s) => !s.waiting);
     expect(decidedSteps).toHaveLength(6);
     for (const s of decidedSteps) expect(s).toMatchObject({ decision: "Баталсан", hash: "abcdef01", who: `${ids.head} (Цехийн дарга)`, position: expect.any(String), at: expect.stringMatching(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/) });
@@ -111,10 +114,11 @@ describe("the data of the printed sheet", () => {
     const r = await build(2, 6, { attachments: ["image.jpg", "padaan.pdf"] });
     await prisma.procurementPurchase.create({ data: { requestItemId: r.items[0].id, quantity: 10, unitPrice: 900, purchasedById: ids.head } });
     const sheet = (await loadRequestPrint(r.id, ADMIN))!;
-    expect(sheet.attachments).toEqual(["image.jpg", "padaan.pdf"]);
-    expect(JSON.stringify(sheet)).not.toMatch(/storageKey|thumbKey|data:image/);
+    expect(sheet.attachments.map((a) => a.name)).toEqual(["image.jpg", "padaan.pdf"]);
+    expect(sheet.attachments.map((a) => a.image)).toEqual([true, false]); // a picture gets a thumbnail, a document only its name
+    expect(JSON.stringify(sheet)).not.toMatch(/storageKey|data:image/);
     expect(sheet.purchase.warning).toBe("⚠ 1 мөрөнд баримт алга"); // only the bought row, not both
-    expect(sheet.purchase.text).toContain("нийт 9 000₮");
+    expect(sheet.purchase).toMatchObject({ started: true, bought: 9000 });
     expect(sheet.lines[0].purchased).toBe(10);
     expect(sheet.lines[1].purchased).toBe(0);
   });
@@ -122,7 +126,7 @@ describe("the data of the printed sheet", () => {
   it("no purchase yet reads 'эхлээгүй', no attachment is an empty list, an unpriced line leaves the total open", async () => {
     const r = await build(1, 2, { unitPrice: null });
     const sheet = (await loadRequestPrint(r.id, ADMIN))!;
-    expect(sheet.purchase).toEqual({ text: "Худалдан авалт: эхлээгүй", warning: null });
+    expect(sheet.purchase).toEqual({ started: false, bought: 0, receipts: null, difference: null, warning: null });
     expect(sheet.attachments).toEqual([]);
     expect(sheet.total).toBeNull();
   });
