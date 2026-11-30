@@ -44,7 +44,7 @@ async function build(rows: number, decided: number, opts: { attachments?: string
       submittedAt: new Date(),
       items: { create: Array.from({ length: rows }, (_, i) => ({ lineNo: i + 1, manualMaterialName: `Мат ${i + 1}`, unit: "ш", requestedQuantity: 10, unitPrice: price, totalPrice: price === null ? null : 10 * price })) },
       approvalSteps: { create: STEPS.map((type, i) => ({ type, sequence: i + 1, status: i < decided ? ("APPROVED" as const) : ("PENDING" as const), decidedById: i < decided ? ids.head : null, decidedAt: i < decided ? new Date() : null, assignedUserId: i < decided ? ids.head : null })) },
-      attachments: opts.attachments ? { create: opts.attachments.map((fileName) => ({ fileName, storageKey: `${n}/${fileName}`, mimeType: "image/jpeg", sizeBytes: 1, uploadedById: ids.emp })) } : undefined,
+      attachments: opts.attachments ? { create: opts.attachments.map((fileName) => ({ fileName, storageKey: `${n}/${fileName}`, mimeType: fileName.endsWith(".pdf") ? "application/pdf" : "image/jpeg", sizeBytes: 1, uploadedById: ids.emp })) } : undefined,
     },
     include: { items: true, approvalSteps: true },
   });
